@@ -1,0 +1,1923 @@
+{
+  "cache_key": {
+    "plan_hash": "0x2accb4a79f21b9171a10cfef362cf25ec9c6f8950114c930ac3f5ee705574280",
+    "pool_manager": "0x000000000004444c5dc75cb358380d2e3de08a90",
+    "proxy_transaction_hash": "0xe7aa28b70f3e9c2f36acfaf4d10e784327da3ab5984cc9f9f5f2bf99c5e4b1c9",
+    "quoter": "0x99bd42b2b22e531f283b7f8a86dff631eb16a9d1",
+    "route_grid_ppm": [
+      10,
+      50,
+      100
+    ],
+    "schema_version": 1,
+    "state_view": "0x7ffe42c4a5deea5b0fec41c94c136cf115597227",
+    "swap_artifact_hash": "0xb42e8731891a165fa796b98278e0488607bb03feae90fe5aac14e2388c475d27",
+    "swap_sender": "0x28c6c06298d514db089934071355e5743bf21d60",
+    "transaction_plan_index": 0
+  },
+  "elapsed_ms": 2331,
+  "evaluations": [
+    {
+      "amount_in": "333515166787",
+      "error": "V4Quoter.quoteExactInput failed: server returned an error response: error code 3: execution reverted: custom error 0x6190b2b0: 0000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000010490bfb8650000000000000000000000000000000aa232009084bd71a5797d089aa4edfad4575e24b400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008000000000000000000000000000000000000000000000000000000000000000c000000000000000000000000000000000000000000000000000000000000000041e8107a0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000004a9e35b2f0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, data: \"0x6190b2b00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000010490bfb8650000000000000000000000000000000aa232009084bd71a5797d089aa4edfad4575e24b400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008000000000000000000000000000000000000000000000000000000000000000c000000000000000000000000000000000000000000000000000000000000000041e8107a0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000004a9e35b2f0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\"",
+      "grid_ppm": 10,
+      "quote_elapsed_ms": 1,
+      "route": {
+        "hops": [
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 500,
+            "hooks": "0x0000000000000000000000000000000000000000",
+            "pool_id": "0x4f88f7c99022eace4740c6898f59ce6a2e798a1e64ce54589720b7153eb224a7",
+            "tick_spacing": 10
+          },
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 8388608,
+            "hooks": "0x0000000aa232009084bd71a5797d089aa4edfad4",
+            "pool_id": "0xe500210c7ea6bfd9f69dce044b09ef384ec2b34832f132baec3b418208e3a657",
+            "tick_spacing": 10
+          }
+        ],
+        "kind": "Direct",
+        "start_currency": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+      },
+      "route_id": 1,
+      "status": "quote_error"
+    },
+    {
+      "amount_in": "1667575833938",
+      "error": "V4Quoter.quoteExactInput failed: server returned an error response: error code 3: execution reverted: custom error 0x6190b2b0: 0000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000010490bfb8650000000000000000000000000000000aa232009084bd71a5797d089aa4edfad4575e24b400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008000000000000000000000000000000000000000000000000000000000000000c000000000000000000000000000000000000000000000000000000000000000041e8107a0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000004a9e35b2f0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, data: \"0x6190b2b00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000010490bfb8650000000000000000000000000000000aa232009084bd71a5797d089aa4edfad4575e24b400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008000000000000000000000000000000000000000000000000000000000000000c000000000000000000000000000000000000000000000000000000000000000041e8107a0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000004a9e35b2f0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\"",
+      "grid_ppm": 50,
+      "quote_elapsed_ms": 0,
+      "route": {
+        "hops": [
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 500,
+            "hooks": "0x0000000000000000000000000000000000000000",
+            "pool_id": "0x4f88f7c99022eace4740c6898f59ce6a2e798a1e64ce54589720b7153eb224a7",
+            "tick_spacing": 10
+          },
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 8388608,
+            "hooks": "0x0000000aa232009084bd71a5797d089aa4edfad4",
+            "pool_id": "0xe500210c7ea6bfd9f69dce044b09ef384ec2b34832f132baec3b418208e3a657",
+            "tick_spacing": 10
+          }
+        ],
+        "kind": "Direct",
+        "start_currency": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+      },
+      "route_id": 1,
+      "status": "quote_error"
+    },
+    {
+      "amount_in": "3335151667877",
+      "error": "V4Quoter.quoteExactInput failed: server returned an error response: error code 3: execution reverted: custom error 0x6190b2b0: 0000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000010490bfb8650000000000000000000000000000000aa232009084bd71a5797d089aa4edfad4575e24b400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008000000000000000000000000000000000000000000000000000000000000000c000000000000000000000000000000000000000000000000000000000000000041e8107a0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000004a9e35b2f0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, data: \"0x6190b2b00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000010490bfb8650000000000000000000000000000000aa232009084bd71a5797d089aa4edfad4575e24b400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008000000000000000000000000000000000000000000000000000000000000000c000000000000000000000000000000000000000000000000000000000000000041e8107a0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000004a9e35b2f0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\"",
+      "grid_ppm": 100,
+      "quote_elapsed_ms": 0,
+      "route": {
+        "hops": [
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 500,
+            "hooks": "0x0000000000000000000000000000000000000000",
+            "pool_id": "0x4f88f7c99022eace4740c6898f59ce6a2e798a1e64ce54589720b7153eb224a7",
+            "tick_spacing": 10
+          },
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 8388608,
+            "hooks": "0x0000000aa232009084bd71a5797d089aa4edfad4",
+            "pool_id": "0xe500210c7ea6bfd9f69dce044b09ef384ec2b34832f132baec3b418208e3a657",
+            "tick_spacing": 10
+          }
+        ],
+        "kind": "Direct",
+        "start_currency": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+      },
+      "route_id": 1,
+      "status": "quote_error"
+    },
+    {
+      "amount_in": "788",
+      "error": "V4Quoter.quoteExactInput failed: server returned an error response: error code 3: execution reverted: custom error 0x6190b2b0: 0000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000010490bfb8650000000000000000000000000000000aa232009084bd71a5797d089aa4edfad4575e24b400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008000000000000000000000000000000000000000000000000000000000000000c000000000000000000000000000000000000000000000000000000000000000041e8107a0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000004a9e35b2f0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, data: \"0x6190b2b00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000010490bfb8650000000000000000000000000000000aa232009084bd71a5797d089aa4edfad4575e24b400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008000000000000000000000000000000000000000000000000000000000000000c000000000000000000000000000000000000000000000000000000000000000041e8107a0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000004a9e35b2f0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\"",
+      "grid_ppm": 10,
+      "quote_elapsed_ms": 0,
+      "route": {
+        "hops": [
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 8388608,
+            "hooks": "0x0000000aa232009084bd71a5797d089aa4edfad4",
+            "pool_id": "0xe500210c7ea6bfd9f69dce044b09ef384ec2b34832f132baec3b418208e3a657",
+            "tick_spacing": 10
+          },
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 500,
+            "hooks": "0x0000000000000000000000000000000000000000",
+            "pool_id": "0x4f88f7c99022eace4740c6898f59ce6a2e798a1e64ce54589720b7153eb224a7",
+            "tick_spacing": 10
+          }
+        ],
+        "kind": "Reverse",
+        "start_currency": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+      },
+      "route_id": 2,
+      "status": "quote_error"
+    },
+    {
+      "amount_in": "3941",
+      "error": "V4Quoter.quoteExactInput failed: server returned an error response: error code 3: execution reverted: custom error 0x6190b2b0: 0000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000010490bfb8650000000000000000000000000000000aa232009084bd71a5797d089aa4edfad4575e24b400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008000000000000000000000000000000000000000000000000000000000000000c000000000000000000000000000000000000000000000000000000000000000041e8107a0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000004a9e35b2f0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, data: \"0x6190b2b00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000010490bfb8650000000000000000000000000000000aa232009084bd71a5797d089aa4edfad4575e24b400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008000000000000000000000000000000000000000000000000000000000000000c000000000000000000000000000000000000000000000000000000000000000041e8107a0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000004a9e35b2f0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\"",
+      "grid_ppm": 50,
+      "quote_elapsed_ms": 0,
+      "route": {
+        "hops": [
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 8388608,
+            "hooks": "0x0000000aa232009084bd71a5797d089aa4edfad4",
+            "pool_id": "0xe500210c7ea6bfd9f69dce044b09ef384ec2b34832f132baec3b418208e3a657",
+            "tick_spacing": 10
+          },
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 500,
+            "hooks": "0x0000000000000000000000000000000000000000",
+            "pool_id": "0x4f88f7c99022eace4740c6898f59ce6a2e798a1e64ce54589720b7153eb224a7",
+            "tick_spacing": 10
+          }
+        ],
+        "kind": "Reverse",
+        "start_currency": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+      },
+      "route_id": 2,
+      "status": "quote_error"
+    },
+    {
+      "amount_in": "7883",
+      "error": "V4Quoter.quoteExactInput failed: server returned an error response: error code 3: execution reverted: custom error 0x6190b2b0: 0000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000010490bfb8650000000000000000000000000000000aa232009084bd71a5797d089aa4edfad4575e24b400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008000000000000000000000000000000000000000000000000000000000000000c000000000000000000000000000000000000000000000000000000000000000041e8107a0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000004a9e35b2f0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, data: \"0x6190b2b00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000010490bfb8650000000000000000000000000000000aa232009084bd71a5797d089aa4edfad4575e24b400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008000000000000000000000000000000000000000000000000000000000000000c000000000000000000000000000000000000000000000000000000000000000041e8107a0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000004a9e35b2f0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\"",
+      "grid_ppm": 100,
+      "quote_elapsed_ms": 0,
+      "route": {
+        "hops": [
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 8388608,
+            "hooks": "0x0000000aa232009084bd71a5797d089aa4edfad4",
+            "pool_id": "0xe500210c7ea6bfd9f69dce044b09ef384ec2b34832f132baec3b418208e3a657",
+            "tick_spacing": 10
+          },
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 500,
+            "hooks": "0x0000000000000000000000000000000000000000",
+            "pool_id": "0x4f88f7c99022eace4740c6898f59ce6a2e798a1e64ce54589720b7153eb224a7",
+            "tick_spacing": 10
+          }
+        ],
+        "kind": "Reverse",
+        "start_currency": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+      },
+      "route_id": 2,
+      "status": "quote_error"
+    },
+    {
+      "amount_in": "333515166787",
+      "amount_out": "332763959819",
+      "grid_ppm": 10,
+      "gross_profit": "-751206968",
+      "quote_elapsed_ms": 0,
+      "quoter_gas_estimate": 75299,
+      "route": {
+        "hops": [
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 500,
+            "hooks": "0x0000000000000000000000000000000000000000",
+            "pool_id": "0x4f88f7c99022eace4740c6898f59ce6a2e798a1e64ce54589720b7153eb224a7",
+            "tick_spacing": 10
+          },
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 200,
+            "hooks": "0x0000000000000000000000000000000000000000",
+            "pool_id": "0x5a5c7cab5f55c7ea020e97d4fa6dd5d99270e56ce76afa61d8cbddec0af92060",
+            "tick_spacing": 4
+          }
+        ],
+        "kind": "Direct",
+        "start_currency": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+      },
+      "route_id": 5,
+      "status": "ok"
+    },
+    {
+      "amount_in": "1667575833938",
+      "amount_out": "1666783308995",
+      "grid_ppm": 50,
+      "gross_profit": "-792524943",
+      "quote_elapsed_ms": 0,
+      "quoter_gas_estimate": 75299,
+      "route": {
+        "hops": [
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 500,
+            "hooks": "0x0000000000000000000000000000000000000000",
+            "pool_id": "0x4f88f7c99022eace4740c6898f59ce6a2e798a1e64ce54589720b7153eb224a7",
+            "tick_spacing": 10
+          },
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 200,
+            "hooks": "0x0000000000000000000000000000000000000000",
+            "pool_id": "0x5a5c7cab5f55c7ea020e97d4fa6dd5d99270e56ce76afa61d8cbddec0af92060",
+            "tick_spacing": 4
+          }
+        ],
+        "kind": "Direct",
+        "start_currency": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+      },
+      "route_id": 5,
+      "status": "ok"
+    },
+    {
+      "amount_in": "3335151667877",
+      "amount_out": "3333989889755",
+      "grid_ppm": 100,
+      "gross_profit": "-1161778122",
+      "quote_elapsed_ms": 0,
+      "quoter_gas_estimate": 75299,
+      "route": {
+        "hops": [
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 500,
+            "hooks": "0x0000000000000000000000000000000000000000",
+            "pool_id": "0x4f88f7c99022eace4740c6898f59ce6a2e798a1e64ce54589720b7153eb224a7",
+            "tick_spacing": 10
+          },
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 200,
+            "hooks": "0x0000000000000000000000000000000000000000",
+            "pool_id": "0x5a5c7cab5f55c7ea020e97d4fa6dd5d99270e56ce76afa61d8cbddec0af92060",
+            "tick_spacing": 4
+          }
+        ],
+        "kind": "Direct",
+        "start_currency": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+      },
+      "route_id": 5,
+      "status": "ok"
+    },
+    {
+      "amount_in": "788",
+      "amount_out": "786",
+      "grid_ppm": 10,
+      "gross_profit": "-2",
+      "quote_elapsed_ms": 0,
+      "quoter_gas_estimate": 75299,
+      "route": {
+        "hops": [
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 200,
+            "hooks": "0x0000000000000000000000000000000000000000",
+            "pool_id": "0x5a5c7cab5f55c7ea020e97d4fa6dd5d99270e56ce76afa61d8cbddec0af92060",
+            "tick_spacing": 4
+          },
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 500,
+            "hooks": "0x0000000000000000000000000000000000000000",
+            "pool_id": "0x4f88f7c99022eace4740c6898f59ce6a2e798a1e64ce54589720b7153eb224a7",
+            "tick_spacing": 10
+          }
+        ],
+        "kind": "Reverse",
+        "start_currency": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+      },
+      "route_id": 6,
+      "status": "ok"
+    },
+    {
+      "amount_in": "3941",
+      "amount_out": "3939",
+      "grid_ppm": 50,
+      "gross_profit": "-2",
+      "quote_elapsed_ms": 0,
+      "quoter_gas_estimate": 75299,
+      "route": {
+        "hops": [
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 200,
+            "hooks": "0x0000000000000000000000000000000000000000",
+            "pool_id": "0x5a5c7cab5f55c7ea020e97d4fa6dd5d99270e56ce76afa61d8cbddec0af92060",
+            "tick_spacing": 4
+          },
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 500,
+            "hooks": "0x0000000000000000000000000000000000000000",
+            "pool_id": "0x4f88f7c99022eace4740c6898f59ce6a2e798a1e64ce54589720b7153eb224a7",
+            "tick_spacing": 10
+          }
+        ],
+        "kind": "Reverse",
+        "start_currency": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+      },
+      "route_id": 6,
+      "status": "ok"
+    },
+    {
+      "amount_in": "7883",
+      "amount_out": "7880",
+      "grid_ppm": 100,
+      "gross_profit": "-3",
+      "quote_elapsed_ms": 0,
+      "quoter_gas_estimate": 75299,
+      "route": {
+        "hops": [
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 200,
+            "hooks": "0x0000000000000000000000000000000000000000",
+            "pool_id": "0x5a5c7cab5f55c7ea020e97d4fa6dd5d99270e56ce76afa61d8cbddec0af92060",
+            "tick_spacing": 4
+          },
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 500,
+            "hooks": "0x0000000000000000000000000000000000000000",
+            "pool_id": "0x4f88f7c99022eace4740c6898f59ce6a2e798a1e64ce54589720b7153eb224a7",
+            "tick_spacing": 10
+          }
+        ],
+        "kind": "Reverse",
+        "start_currency": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+      },
+      "route_id": 6,
+      "status": "ok"
+    },
+    {
+      "amount_in": "333515166787",
+      "amount_out": "332130061646",
+      "grid_ppm": 10,
+      "gross_profit": "-1385105141",
+      "quote_elapsed_ms": 0,
+      "quoter_gas_estimate": 96179,
+      "route": {
+        "hops": [
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 500,
+            "hooks": "0x0000000000000000000000000000000000000000",
+            "pool_id": "0x4f88f7c99022eace4740c6898f59ce6a2e798a1e64ce54589720b7153eb224a7",
+            "tick_spacing": 10
+          },
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 8388608,
+            "hooks": "0x23d11bf40eb3162de69924b6ca4960c0fa3e80c4",
+            "pool_id": "0xd181d9741befc6a241832f51de1554a3634b75f3b2ec5d73daa8e6da2e957f35",
+            "tick_spacing": 10
+          }
+        ],
+        "kind": "Direct",
+        "start_currency": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+      },
+      "route_id": 9,
+      "status": "ok"
+    },
+    {
+      "amount_in": "1667575833938",
+      "amount_out": "1663615734461",
+      "grid_ppm": 50,
+      "gross_profit": "-3960099477",
+      "quote_elapsed_ms": 0,
+      "quoter_gas_estimate": 96179,
+      "route": {
+        "hops": [
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 500,
+            "hooks": "0x0000000000000000000000000000000000000000",
+            "pool_id": "0x4f88f7c99022eace4740c6898f59ce6a2e798a1e64ce54589720b7153eb224a7",
+            "tick_spacing": 10
+          },
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 8388608,
+            "hooks": "0x23d11bf40eb3162de69924b6ca4960c0fa3e80c4",
+            "pool_id": "0xd181d9741befc6a241832f51de1554a3634b75f3b2ec5d73daa8e6da2e957f35",
+            "tick_spacing": 10
+          }
+        ],
+        "kind": "Direct",
+        "start_currency": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+      },
+      "route_id": 9,
+      "status": "ok"
+    },
+    {
+      "amount_in": "3335151667877",
+      "amount_out": "3328078687582",
+      "grid_ppm": 100,
+      "gross_profit": "-7072980295",
+      "quote_elapsed_ms": 0,
+      "quoter_gas_estimate": 96179,
+      "route": {
+        "hops": [
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 500,
+            "hooks": "0x0000000000000000000000000000000000000000",
+            "pool_id": "0x4f88f7c99022eace4740c6898f59ce6a2e798a1e64ce54589720b7153eb224a7",
+            "tick_spacing": 10
+          },
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 8388608,
+            "hooks": "0x23d11bf40eb3162de69924b6ca4960c0fa3e80c4",
+            "pool_id": "0xd181d9741befc6a241832f51de1554a3634b75f3b2ec5d73daa8e6da2e957f35",
+            "tick_spacing": 10
+          }
+        ],
+        "kind": "Direct",
+        "start_currency": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+      },
+      "route_id": 9,
+      "status": "ok"
+    },
+    {
+      "amount_in": "788",
+      "amount_out": "785",
+      "grid_ppm": 10,
+      "gross_profit": "-3",
+      "quote_elapsed_ms": 0,
+      "quoter_gas_estimate": 96179,
+      "route": {
+        "hops": [
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 8388608,
+            "hooks": "0x23d11bf40eb3162de69924b6ca4960c0fa3e80c4",
+            "pool_id": "0xd181d9741befc6a241832f51de1554a3634b75f3b2ec5d73daa8e6da2e957f35",
+            "tick_spacing": 10
+          },
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 500,
+            "hooks": "0x0000000000000000000000000000000000000000",
+            "pool_id": "0x4f88f7c99022eace4740c6898f59ce6a2e798a1e64ce54589720b7153eb224a7",
+            "tick_spacing": 10
+          }
+        ],
+        "kind": "Reverse",
+        "start_currency": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+      },
+      "route_id": 10,
+      "status": "ok"
+    },
+    {
+      "amount_in": "3941",
+      "amount_out": "3932",
+      "grid_ppm": 50,
+      "gross_profit": "-9",
+      "quote_elapsed_ms": 0,
+      "quoter_gas_estimate": 96179,
+      "route": {
+        "hops": [
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 8388608,
+            "hooks": "0x23d11bf40eb3162de69924b6ca4960c0fa3e80c4",
+            "pool_id": "0xd181d9741befc6a241832f51de1554a3634b75f3b2ec5d73daa8e6da2e957f35",
+            "tick_spacing": 10
+          },
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 500,
+            "hooks": "0x0000000000000000000000000000000000000000",
+            "pool_id": "0x4f88f7c99022eace4740c6898f59ce6a2e798a1e64ce54589720b7153eb224a7",
+            "tick_spacing": 10
+          }
+        ],
+        "kind": "Reverse",
+        "start_currency": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+      },
+      "route_id": 10,
+      "status": "ok"
+    },
+    {
+      "amount_in": "7883",
+      "amount_out": "7866",
+      "grid_ppm": 100,
+      "gross_profit": "-17",
+      "quote_elapsed_ms": 0,
+      "quoter_gas_estimate": 96179,
+      "route": {
+        "hops": [
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 8388608,
+            "hooks": "0x23d11bf40eb3162de69924b6ca4960c0fa3e80c4",
+            "pool_id": "0xd181d9741befc6a241832f51de1554a3634b75f3b2ec5d73daa8e6da2e957f35",
+            "tick_spacing": 10
+          },
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 500,
+            "hooks": "0x0000000000000000000000000000000000000000",
+            "pool_id": "0x4f88f7c99022eace4740c6898f59ce6a2e798a1e64ce54589720b7153eb224a7",
+            "tick_spacing": 10
+          }
+        ],
+        "kind": "Reverse",
+        "start_currency": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+      },
+      "route_id": 10,
+      "status": "ok"
+    },
+    {
+      "amount_in": "333515166787",
+      "amount_out": "261333142436",
+      "grid_ppm": 10,
+      "gross_profit": "-72182024351",
+      "quote_elapsed_ms": 0,
+      "quoter_gas_estimate": 386603,
+      "route": {
+        "hops": [
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 500,
+            "hooks": "0x0000000000000000000000000000000000000000",
+            "pool_id": "0x4f88f7c99022eace4740c6898f59ce6a2e798a1e64ce54589720b7153eb224a7",
+            "tick_spacing": 10
+          },
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 3000,
+            "hooks": "0x0e6690b6bbcc55a8b7c7da2f0ee43e2e2bf840c0",
+            "pool_id": "0x059d5267c2e24807e3d69b4c5aee49379bc389829d69f31046c094bb1ec3bd1f",
+            "tick_spacing": 60
+          }
+        ],
+        "kind": "Direct",
+        "start_currency": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+      },
+      "route_id": 13,
+      "status": "ok"
+    },
+    {
+      "amount_in": "1667575833938",
+      "amount_out": "1308665565791",
+      "grid_ppm": 50,
+      "gross_profit": "-358910268147",
+      "quote_elapsed_ms": 0,
+      "quoter_gas_estimate": 386603,
+      "route": {
+        "hops": [
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 500,
+            "hooks": "0x0000000000000000000000000000000000000000",
+            "pool_id": "0x4f88f7c99022eace4740c6898f59ce6a2e798a1e64ce54589720b7153eb224a7",
+            "tick_spacing": 10
+          },
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 3000,
+            "hooks": "0x0e6690b6bbcc55a8b7c7da2f0ee43e2e2bf840c0",
+            "pool_id": "0x059d5267c2e24807e3d69b4c5aee49379bc389829d69f31046c094bb1ec3bd1f",
+            "tick_spacing": 60
+          }
+        ],
+        "kind": "Direct",
+        "start_currency": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+      },
+      "route_id": 13,
+      "status": "ok"
+    },
+    {
+      "amount_in": "3335151667877",
+      "amount_out": "2617664102305",
+      "grid_ppm": 100,
+      "gross_profit": "-717487565572",
+      "quote_elapsed_ms": 1,
+      "quoter_gas_estimate": 386603,
+      "route": {
+        "hops": [
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 500,
+            "hooks": "0x0000000000000000000000000000000000000000",
+            "pool_id": "0x4f88f7c99022eace4740c6898f59ce6a2e798a1e64ce54589720b7153eb224a7",
+            "tick_spacing": 10
+          },
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 3000,
+            "hooks": "0x0e6690b6bbcc55a8b7c7da2f0ee43e2e2bf840c0",
+            "pool_id": "0x059d5267c2e24807e3d69b4c5aee49379bc389829d69f31046c094bb1ec3bd1f",
+            "tick_spacing": 60
+          }
+        ],
+        "kind": "Direct",
+        "start_currency": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+      },
+      "route_id": 13,
+      "status": "ok"
+    },
+    {
+      "amount_in": "788",
+      "amount_out": "618",
+      "grid_ppm": 10,
+      "gross_profit": "-170",
+      "quote_elapsed_ms": 0,
+      "quoter_gas_estimate": 386603,
+      "route": {
+        "hops": [
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 3000,
+            "hooks": "0x0e6690b6bbcc55a8b7c7da2f0ee43e2e2bf840c0",
+            "pool_id": "0x059d5267c2e24807e3d69b4c5aee49379bc389829d69f31046c094bb1ec3bd1f",
+            "tick_spacing": 60
+          },
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 500,
+            "hooks": "0x0000000000000000000000000000000000000000",
+            "pool_id": "0x4f88f7c99022eace4740c6898f59ce6a2e798a1e64ce54589720b7153eb224a7",
+            "tick_spacing": 10
+          }
+        ],
+        "kind": "Reverse",
+        "start_currency": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+      },
+      "route_id": 14,
+      "status": "ok"
+    },
+    {
+      "amount_in": "3941",
+      "amount_out": "3093",
+      "grid_ppm": 50,
+      "gross_profit": "-848",
+      "quote_elapsed_ms": 0,
+      "quoter_gas_estimate": 386603,
+      "route": {
+        "hops": [
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 3000,
+            "hooks": "0x0e6690b6bbcc55a8b7c7da2f0ee43e2e2bf840c0",
+            "pool_id": "0x059d5267c2e24807e3d69b4c5aee49379bc389829d69f31046c094bb1ec3bd1f",
+            "tick_spacing": 60
+          },
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 500,
+            "hooks": "0x0000000000000000000000000000000000000000",
+            "pool_id": "0x4f88f7c99022eace4740c6898f59ce6a2e798a1e64ce54589720b7153eb224a7",
+            "tick_spacing": 10
+          }
+        ],
+        "kind": "Reverse",
+        "start_currency": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+      },
+      "route_id": 14,
+      "status": "ok"
+    },
+    {
+      "amount_in": "7883",
+      "amount_out": "6187",
+      "grid_ppm": 100,
+      "gross_profit": "-1696",
+      "quote_elapsed_ms": 0,
+      "quoter_gas_estimate": 386603,
+      "route": {
+        "hops": [
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 3000,
+            "hooks": "0x0e6690b6bbcc55a8b7c7da2f0ee43e2e2bf840c0",
+            "pool_id": "0x059d5267c2e24807e3d69b4c5aee49379bc389829d69f31046c094bb1ec3bd1f",
+            "tick_spacing": 60
+          },
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 500,
+            "hooks": "0x0000000000000000000000000000000000000000",
+            "pool_id": "0x4f88f7c99022eace4740c6898f59ce6a2e798a1e64ce54589720b7153eb224a7",
+            "tick_spacing": 10
+          }
+        ],
+        "kind": "Reverse",
+        "start_currency": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+      },
+      "route_id": 14,
+      "status": "ok"
+    },
+    {
+      "amount_in": "333515166787",
+      "amount_out": "322943602138",
+      "grid_ppm": 10,
+      "gross_profit": "-10571564649",
+      "quote_elapsed_ms": 0,
+      "quoter_gas_estimate": 130027,
+      "route": {
+        "hops": [
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 500,
+            "hooks": "0x0000000000000000000000000000000000000000",
+            "pool_id": "0x4f88f7c99022eace4740c6898f59ce6a2e798a1e64ce54589720b7153eb224a7",
+            "tick_spacing": 10
+          },
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 500,
+            "hooks": "0xa763653309d933bd286c3b1ecccc3be27bba40c4",
+            "pool_id": "0x4cbcfc2138afac1dba3c480e5f4d3dbfab3f9c61da4b03869a9db28cd626ab9a",
+            "tick_spacing": 10
+          }
+        ],
+        "kind": "Direct",
+        "start_currency": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+      },
+      "route_id": 17,
+      "status": "ok"
+    },
+    {
+      "amount_in": "1667575833938",
+      "amount_out": "1616309482253",
+      "grid_ppm": 50,
+      "gross_profit": "-51266351685",
+      "quote_elapsed_ms": 0,
+      "quoter_gas_estimate": 129959,
+      "route": {
+        "hops": [
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 500,
+            "hooks": "0x0000000000000000000000000000000000000000",
+            "pool_id": "0x4f88f7c99022eace4740c6898f59ce6a2e798a1e64ce54589720b7153eb224a7",
+            "tick_spacing": 10
+          },
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 500,
+            "hooks": "0xa763653309d933bd286c3b1ecccc3be27bba40c4",
+            "pool_id": "0x4cbcfc2138afac1dba3c480e5f4d3dbfab3f9c61da4b03869a9db28cd626ab9a",
+            "tick_spacing": 10
+          }
+        ],
+        "kind": "Direct",
+        "start_currency": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+      },
+      "route_id": 17,
+      "status": "ok"
+    },
+    {
+      "amount_in": "3335151667877",
+      "amount_out": "3230847898678",
+      "grid_ppm": 100,
+      "gross_profit": "-104303769199",
+      "quote_elapsed_ms": 0,
+      "quoter_gas_estimate": 129995,
+      "route": {
+        "hops": [
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 500,
+            "hooks": "0x0000000000000000000000000000000000000000",
+            "pool_id": "0x4f88f7c99022eace4740c6898f59ce6a2e798a1e64ce54589720b7153eb224a7",
+            "tick_spacing": 10
+          },
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 500,
+            "hooks": "0xa763653309d933bd286c3b1ecccc3be27bba40c4",
+            "pool_id": "0x4cbcfc2138afac1dba3c480e5f4d3dbfab3f9c61da4b03869a9db28cd626ab9a",
+            "tick_spacing": 10
+          }
+        ],
+        "kind": "Direct",
+        "start_currency": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+      },
+      "route_id": 17,
+      "status": "ok"
+    },
+    {
+      "amount_in": "788",
+      "amount_out": "763",
+      "grid_ppm": 10,
+      "gross_profit": "-25",
+      "quote_elapsed_ms": 0,
+      "quoter_gas_estimate": 130027,
+      "route": {
+        "hops": [
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 500,
+            "hooks": "0xa763653309d933bd286c3b1ecccc3be27bba40c4",
+            "pool_id": "0x4cbcfc2138afac1dba3c480e5f4d3dbfab3f9c61da4b03869a9db28cd626ab9a",
+            "tick_spacing": 10
+          },
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 500,
+            "hooks": "0x0000000000000000000000000000000000000000",
+            "pool_id": "0x4f88f7c99022eace4740c6898f59ce6a2e798a1e64ce54589720b7153eb224a7",
+            "tick_spacing": 10
+          }
+        ],
+        "kind": "Reverse",
+        "start_currency": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+      },
+      "route_id": 18,
+      "status": "ok"
+    },
+    {
+      "amount_in": "3941",
+      "amount_out": "3820",
+      "grid_ppm": 50,
+      "gross_profit": "-121",
+      "quote_elapsed_ms": 0,
+      "quoter_gas_estimate": 129959,
+      "route": {
+        "hops": [
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 500,
+            "hooks": "0xa763653309d933bd286c3b1ecccc3be27bba40c4",
+            "pool_id": "0x4cbcfc2138afac1dba3c480e5f4d3dbfab3f9c61da4b03869a9db28cd626ab9a",
+            "tick_spacing": 10
+          },
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 500,
+            "hooks": "0x0000000000000000000000000000000000000000",
+            "pool_id": "0x4f88f7c99022eace4740c6898f59ce6a2e798a1e64ce54589720b7153eb224a7",
+            "tick_spacing": 10
+          }
+        ],
+        "kind": "Reverse",
+        "start_currency": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+      },
+      "route_id": 18,
+      "status": "ok"
+    },
+    {
+      "amount_in": "7883",
+      "amount_out": "7636",
+      "grid_ppm": 100,
+      "gross_profit": "-247",
+      "quote_elapsed_ms": 0,
+      "quoter_gas_estimate": 129995,
+      "route": {
+        "hops": [
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 500,
+            "hooks": "0xa763653309d933bd286c3b1ecccc3be27bba40c4",
+            "pool_id": "0x4cbcfc2138afac1dba3c480e5f4d3dbfab3f9c61da4b03869a9db28cd626ab9a",
+            "tick_spacing": 10
+          },
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 500,
+            "hooks": "0x0000000000000000000000000000000000000000",
+            "pool_id": "0x4f88f7c99022eace4740c6898f59ce6a2e798a1e64ce54589720b7153eb224a7",
+            "tick_spacing": 10
+          }
+        ],
+        "kind": "Reverse",
+        "start_currency": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+      },
+      "route_id": 18,
+      "status": "ok"
+    },
+    {
+      "amount_in": "333515166787",
+      "amount_out": "275463475166",
+      "grid_ppm": 10,
+      "gross_profit": "-58051691621",
+      "quote_elapsed_ms": 0,
+      "quoter_gas_estimate": 105416,
+      "route": {
+        "hops": [
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 500,
+            "hooks": "0x0000000000000000000000000000000000000000",
+            "pool_id": "0x4f88f7c99022eace4740c6898f59ce6a2e798a1e64ce54589720b7153eb224a7",
+            "tick_spacing": 10
+          },
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 3000,
+            "hooks": "0xecb727ba6ab4bdda4e0a4588340e2eda12bac0c0",
+            "pool_id": "0x006a851ff44bec1bab3acc08f8e2e10dc2af06793accf014223de820ae58e3a6",
+            "tick_spacing": 60
+          }
+        ],
+        "kind": "Direct",
+        "start_currency": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+      },
+      "route_id": 21,
+      "status": "ok"
+    },
+    {
+      "amount_in": "1667575833938",
+      "amount_out": "1378468574820",
+      "grid_ppm": 50,
+      "gross_profit": "-289107259118",
+      "quote_elapsed_ms": 0,
+      "quoter_gas_estimate": 105448,
+      "route": {
+        "hops": [
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 500,
+            "hooks": "0x0000000000000000000000000000000000000000",
+            "pool_id": "0x4f88f7c99022eace4740c6898f59ce6a2e798a1e64ce54589720b7153eb224a7",
+            "tick_spacing": 10
+          },
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 3000,
+            "hooks": "0xecb727ba6ab4bdda4e0a4588340e2eda12bac0c0",
+            "pool_id": "0x006a851ff44bec1bab3acc08f8e2e10dc2af06793accf014223de820ae58e3a6",
+            "tick_spacing": 60
+          }
+        ],
+        "kind": "Direct",
+        "start_currency": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+      },
+      "route_id": 21,
+      "status": "ok"
+    },
+    {
+      "amount_in": "3335151667877",
+      "amount_out": "2754899643322",
+      "grid_ppm": 100,
+      "gross_profit": "-580252024555",
+      "quote_elapsed_ms": 0,
+      "quoter_gas_estimate": 105416,
+      "route": {
+        "hops": [
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 500,
+            "hooks": "0x0000000000000000000000000000000000000000",
+            "pool_id": "0x4f88f7c99022eace4740c6898f59ce6a2e798a1e64ce54589720b7153eb224a7",
+            "tick_spacing": 10
+          },
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 3000,
+            "hooks": "0xecb727ba6ab4bdda4e0a4588340e2eda12bac0c0",
+            "pool_id": "0x006a851ff44bec1bab3acc08f8e2e10dc2af06793accf014223de820ae58e3a6",
+            "tick_spacing": 60
+          }
+        ],
+        "kind": "Direct",
+        "start_currency": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+      },
+      "route_id": 21,
+      "status": "ok"
+    },
+    {
+      "amount_in": "788",
+      "amount_out": "651",
+      "grid_ppm": 10,
+      "gross_profit": "-137",
+      "quote_elapsed_ms": 0,
+      "quoter_gas_estimate": 105416,
+      "route": {
+        "hops": [
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 3000,
+            "hooks": "0xecb727ba6ab4bdda4e0a4588340e2eda12bac0c0",
+            "pool_id": "0x006a851ff44bec1bab3acc08f8e2e10dc2af06793accf014223de820ae58e3a6",
+            "tick_spacing": 60
+          },
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 500,
+            "hooks": "0x0000000000000000000000000000000000000000",
+            "pool_id": "0x4f88f7c99022eace4740c6898f59ce6a2e798a1e64ce54589720b7153eb224a7",
+            "tick_spacing": 10
+          }
+        ],
+        "kind": "Reverse",
+        "start_currency": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+      },
+      "route_id": 22,
+      "status": "ok"
+    },
+    {
+      "amount_in": "3941",
+      "amount_out": "3258",
+      "grid_ppm": 50,
+      "gross_profit": "-683",
+      "quote_elapsed_ms": 0,
+      "quoter_gas_estimate": 105448,
+      "route": {
+        "hops": [
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 3000,
+            "hooks": "0xecb727ba6ab4bdda4e0a4588340e2eda12bac0c0",
+            "pool_id": "0x006a851ff44bec1bab3acc08f8e2e10dc2af06793accf014223de820ae58e3a6",
+            "tick_spacing": 60
+          },
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 500,
+            "hooks": "0x0000000000000000000000000000000000000000",
+            "pool_id": "0x4f88f7c99022eace4740c6898f59ce6a2e798a1e64ce54589720b7153eb224a7",
+            "tick_spacing": 10
+          }
+        ],
+        "kind": "Reverse",
+        "start_currency": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+      },
+      "route_id": 22,
+      "status": "ok"
+    },
+    {
+      "amount_in": "7883",
+      "amount_out": "6511",
+      "grid_ppm": 100,
+      "gross_profit": "-1372",
+      "quote_elapsed_ms": 0,
+      "quoter_gas_estimate": 105420,
+      "route": {
+        "hops": [
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 3000,
+            "hooks": "0xecb727ba6ab4bdda4e0a4588340e2eda12bac0c0",
+            "pool_id": "0x006a851ff44bec1bab3acc08f8e2e10dc2af06793accf014223de820ae58e3a6",
+            "tick_spacing": 60
+          },
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 500,
+            "hooks": "0x0000000000000000000000000000000000000000",
+            "pool_id": "0x4f88f7c99022eace4740c6898f59ce6a2e798a1e64ce54589720b7153eb224a7",
+            "tick_spacing": 10
+          }
+        ],
+        "kind": "Reverse",
+        "start_currency": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+      },
+      "route_id": 22,
+      "status": "ok"
+    },
+    {
+      "amount_in": "333515166787",
+      "amount_out": "332893349985",
+      "grid_ppm": 10,
+      "gross_profit": "-621816802",
+      "quote_elapsed_ms": 0,
+      "quoter_gas_estimate": 74772,
+      "route": {
+        "hops": [
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 500,
+            "hooks": "0x0000000000000000000000000000000000000000",
+            "pool_id": "0x4f88f7c99022eace4740c6898f59ce6a2e798a1e64ce54589720b7153eb224a7",
+            "tick_spacing": 10
+          },
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 3000,
+            "hooks": "0x0000000000000000000000000000000000000000",
+            "pool_id": "0xb9fd8b8b6580b80432037a379071b6fb22bbceff6bafbd57390889c01d8757b9",
+            "tick_spacing": 60
+          }
+        ],
+        "kind": "Direct",
+        "start_currency": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+      },
+      "route_id": 25,
+      "status": "ok"
+    },
+    {
+      "amount_in": "1667575833938",
+      "amount_out": "1662776028574",
+      "grid_ppm": 50,
+      "gross_profit": "-4799805364",
+      "quote_elapsed_ms": 0,
+      "quoter_gas_estimate": 80061,
+      "route": {
+        "hops": [
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 500,
+            "hooks": "0x0000000000000000000000000000000000000000",
+            "pool_id": "0x4f88f7c99022eace4740c6898f59ce6a2e798a1e64ce54589720b7153eb224a7",
+            "tick_spacing": 10
+          },
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 3000,
+            "hooks": "0x0000000000000000000000000000000000000000",
+            "pool_id": "0xb9fd8b8b6580b80432037a379071b6fb22bbceff6bafbd57390889c01d8757b9",
+            "tick_spacing": 60
+          }
+        ],
+        "kind": "Direct",
+        "start_currency": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+      },
+      "route_id": 25,
+      "status": "ok"
+    },
+    {
+      "amount_in": "3335151667877",
+      "amount_out": "3317540515448",
+      "grid_ppm": 100,
+      "gross_profit": "-17611152429",
+      "quote_elapsed_ms": 0,
+      "quoter_gas_estimate": 80025,
+      "route": {
+        "hops": [
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 500,
+            "hooks": "0x0000000000000000000000000000000000000000",
+            "pool_id": "0x4f88f7c99022eace4740c6898f59ce6a2e798a1e64ce54589720b7153eb224a7",
+            "tick_spacing": 10
+          },
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 3000,
+            "hooks": "0x0000000000000000000000000000000000000000",
+            "pool_id": "0xb9fd8b8b6580b80432037a379071b6fb22bbceff6bafbd57390889c01d8757b9",
+            "tick_spacing": 60
+          }
+        ],
+        "kind": "Direct",
+        "start_currency": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+      },
+      "route_id": 25,
+      "status": "ok"
+    },
+    {
+      "amount_in": "788",
+      "amount_out": "787",
+      "grid_ppm": 10,
+      "gross_profit": "-1",
+      "quote_elapsed_ms": 0,
+      "quoter_gas_estimate": 74772,
+      "route": {
+        "hops": [
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 3000,
+            "hooks": "0x0000000000000000000000000000000000000000",
+            "pool_id": "0xb9fd8b8b6580b80432037a379071b6fb22bbceff6bafbd57390889c01d8757b9",
+            "tick_spacing": 60
+          },
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 500,
+            "hooks": "0x0000000000000000000000000000000000000000",
+            "pool_id": "0x4f88f7c99022eace4740c6898f59ce6a2e798a1e64ce54589720b7153eb224a7",
+            "tick_spacing": 10
+          }
+        ],
+        "kind": "Reverse",
+        "start_currency": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+      },
+      "route_id": 26,
+      "status": "ok"
+    },
+    {
+      "amount_in": "3941",
+      "amount_out": "3930",
+      "grid_ppm": 50,
+      "gross_profit": "-11",
+      "quote_elapsed_ms": 0,
+      "quoter_gas_estimate": 80061,
+      "route": {
+        "hops": [
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 3000,
+            "hooks": "0x0000000000000000000000000000000000000000",
+            "pool_id": "0xb9fd8b8b6580b80432037a379071b6fb22bbceff6bafbd57390889c01d8757b9",
+            "tick_spacing": 60
+          },
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 500,
+            "hooks": "0x0000000000000000000000000000000000000000",
+            "pool_id": "0x4f88f7c99022eace4740c6898f59ce6a2e798a1e64ce54589720b7153eb224a7",
+            "tick_spacing": 10
+          }
+        ],
+        "kind": "Reverse",
+        "start_currency": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+      },
+      "route_id": 26,
+      "status": "ok"
+    },
+    {
+      "amount_in": "7883",
+      "amount_out": "7841",
+      "grid_ppm": 100,
+      "gross_profit": "-42",
+      "quote_elapsed_ms": 0,
+      "quoter_gas_estimate": 80025,
+      "route": {
+        "hops": [
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 3000,
+            "hooks": "0x0000000000000000000000000000000000000000",
+            "pool_id": "0xb9fd8b8b6580b80432037a379071b6fb22bbceff6bafbd57390889c01d8757b9",
+            "tick_spacing": 60
+          },
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 500,
+            "hooks": "0x0000000000000000000000000000000000000000",
+            "pool_id": "0x4f88f7c99022eace4740c6898f59ce6a2e798a1e64ce54589720b7153eb224a7",
+            "tick_spacing": 10
+          }
+        ],
+        "kind": "Reverse",
+        "start_currency": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+      },
+      "route_id": 26,
+      "status": "ok"
+    },
+    {
+      "amount_in": "333515166787",
+      "amount_out": "332359299281",
+      "grid_ppm": 10,
+      "gross_profit": "-1155867506",
+      "quote_elapsed_ms": 1,
+      "quoter_gas_estimate": 376273,
+      "route": {
+        "hops": [
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 500,
+            "hooks": "0x0000000000000000000000000000000000000000",
+            "pool_id": "0x4f88f7c99022eace4740c6898f59ce6a2e798a1e64ce54589720b7153eb224a7",
+            "tick_spacing": 10
+          },
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 3000,
+            "hooks": "0xb39aa0fea3d8940c1106059460934ccfb0212088",
+            "pool_id": "0x47e76bcd20b63685e7230640057a14f6d86bb7f4cb64abb6eb7eb1010478d382",
+            "tick_spacing": 1
+          }
+        ],
+        "kind": "Direct",
+        "start_currency": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+      },
+      "route_id": 29,
+      "status": "ok"
+    },
+    {
+      "amount_in": "1667575833938",
+      "amount_out": "1663063431080",
+      "grid_ppm": 50,
+      "gross_profit": "-4512402858",
+      "quote_elapsed_ms": 0,
+      "quoter_gas_estimate": 376277,
+      "route": {
+        "hops": [
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 500,
+            "hooks": "0x0000000000000000000000000000000000000000",
+            "pool_id": "0x4f88f7c99022eace4740c6898f59ce6a2e798a1e64ce54589720b7153eb224a7",
+            "tick_spacing": 10
+          },
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 3000,
+            "hooks": "0xb39aa0fea3d8940c1106059460934ccfb0212088",
+            "pool_id": "0x47e76bcd20b63685e7230640057a14f6d86bb7f4cb64abb6eb7eb1010478d382",
+            "tick_spacing": 1
+          }
+        ],
+        "kind": "Direct",
+        "start_currency": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+      },
+      "route_id": 29,
+      "status": "ok"
+    },
+    {
+      "amount_in": "3335151667877",
+      "amount_out": "3326549172855",
+      "grid_ppm": 100,
+      "gross_profit": "-8602495022",
+      "quote_elapsed_ms": 1,
+      "quoter_gas_estimate": 376273,
+      "route": {
+        "hops": [
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 500,
+            "hooks": "0x0000000000000000000000000000000000000000",
+            "pool_id": "0x4f88f7c99022eace4740c6898f59ce6a2e798a1e64ce54589720b7153eb224a7",
+            "tick_spacing": 10
+          },
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 3000,
+            "hooks": "0xb39aa0fea3d8940c1106059460934ccfb0212088",
+            "pool_id": "0x47e76bcd20b63685e7230640057a14f6d86bb7f4cb64abb6eb7eb1010478d382",
+            "tick_spacing": 1
+          }
+        ],
+        "kind": "Direct",
+        "start_currency": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+      },
+      "route_id": 29,
+      "status": "ok"
+    },
+    {
+      "amount_in": "788",
+      "amount_out": "786",
+      "grid_ppm": 10,
+      "gross_profit": "-2",
+      "quote_elapsed_ms": 1,
+      "quoter_gas_estimate": 376273,
+      "route": {
+        "hops": [
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 3000,
+            "hooks": "0xb39aa0fea3d8940c1106059460934ccfb0212088",
+            "pool_id": "0x47e76bcd20b63685e7230640057a14f6d86bb7f4cb64abb6eb7eb1010478d382",
+            "tick_spacing": 1
+          },
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 500,
+            "hooks": "0x0000000000000000000000000000000000000000",
+            "pool_id": "0x4f88f7c99022eace4740c6898f59ce6a2e798a1e64ce54589720b7153eb224a7",
+            "tick_spacing": 10
+          }
+        ],
+        "kind": "Reverse",
+        "start_currency": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+      },
+      "route_id": 30,
+      "status": "ok"
+    },
+    {
+      "amount_in": "3941",
+      "amount_out": "3931",
+      "grid_ppm": 50,
+      "gross_profit": "-10",
+      "quote_elapsed_ms": 1,
+      "quoter_gas_estimate": 376273,
+      "route": {
+        "hops": [
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 3000,
+            "hooks": "0xb39aa0fea3d8940c1106059460934ccfb0212088",
+            "pool_id": "0x47e76bcd20b63685e7230640057a14f6d86bb7f4cb64abb6eb7eb1010478d382",
+            "tick_spacing": 1
+          },
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 500,
+            "hooks": "0x0000000000000000000000000000000000000000",
+            "pool_id": "0x4f88f7c99022eace4740c6898f59ce6a2e798a1e64ce54589720b7153eb224a7",
+            "tick_spacing": 10
+          }
+        ],
+        "kind": "Reverse",
+        "start_currency": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+      },
+      "route_id": 30,
+      "status": "ok"
+    },
+    {
+      "amount_in": "7883",
+      "amount_out": "7863",
+      "grid_ppm": 100,
+      "gross_profit": "-20",
+      "quote_elapsed_ms": 0,
+      "quoter_gas_estimate": 376273,
+      "route": {
+        "hops": [
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 3000,
+            "hooks": "0xb39aa0fea3d8940c1106059460934ccfb0212088",
+            "pool_id": "0x47e76bcd20b63685e7230640057a14f6d86bb7f4cb64abb6eb7eb1010478d382",
+            "tick_spacing": 1
+          },
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 500,
+            "hooks": "0x0000000000000000000000000000000000000000",
+            "pool_id": "0x4f88f7c99022eace4740c6898f59ce6a2e798a1e64ce54589720b7153eb224a7",
+            "tick_spacing": 10
+          }
+        ],
+        "kind": "Reverse",
+        "start_currency": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+      },
+      "route_id": 30,
+      "status": "ok"
+    },
+    {
+      "amount_in": "333515166787",
+      "error": "V4Quoter.quoteExactInput failed: server returned an error response: error code 3: execution reverted: custom error 0x6190b2b0: 0000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000010490bfb8650000000000000000000000000000000aa8c2fb9b232f78d2b286dc2ae53bfad4575e24b400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008000000000000000000000000000000000000000000000000000000000000000c000000000000000000000000000000000000000000000000000000000000000041e8107a0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000004a9e35b2f0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, data: \"0x6190b2b00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000010490bfb8650000000000000000000000000000000aa8c2fb9b232f78d2b286dc2ae53bfad4575e24b400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008000000000000000000000000000000000000000000000000000000000000000c000000000000000000000000000000000000000000000000000000000000000041e8107a0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000004a9e35b2f0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\"",
+      "grid_ppm": 10,
+      "quote_elapsed_ms": 0,
+      "route": {
+        "hops": [
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 500,
+            "hooks": "0x0000000000000000000000000000000000000000",
+            "pool_id": "0x4f88f7c99022eace4740c6898f59ce6a2e798a1e64ce54589720b7153eb224a7",
+            "tick_spacing": 10
+          },
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 8388608,
+            "hooks": "0x0000000aa8c2fb9b232f78d2b286dc2ae53bfad4",
+            "pool_id": "0xf4cea555f4656f4561ecd2a74ec2673331779220cd60686514983edb16d027f3",
+            "tick_spacing": 10
+          }
+        ],
+        "kind": "Direct",
+        "start_currency": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+      },
+      "route_id": 33,
+      "status": "quote_error"
+    },
+    {
+      "amount_in": "1667575833938",
+      "error": "V4Quoter.quoteExactInput failed: server returned an error response: error code 3: execution reverted: custom error 0x6190b2b0: 0000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000010490bfb8650000000000000000000000000000000aa8c2fb9b232f78d2b286dc2ae53bfad4575e24b400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008000000000000000000000000000000000000000000000000000000000000000c000000000000000000000000000000000000000000000000000000000000000041e8107a0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000004a9e35b2f0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, data: \"0x6190b2b00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000010490bfb8650000000000000000000000000000000aa8c2fb9b232f78d2b286dc2ae53bfad4575e24b400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008000000000000000000000000000000000000000000000000000000000000000c000000000000000000000000000000000000000000000000000000000000000041e8107a0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000004a9e35b2f0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\"",
+      "grid_ppm": 50,
+      "quote_elapsed_ms": 0,
+      "route": {
+        "hops": [
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 500,
+            "hooks": "0x0000000000000000000000000000000000000000",
+            "pool_id": "0x4f88f7c99022eace4740c6898f59ce6a2e798a1e64ce54589720b7153eb224a7",
+            "tick_spacing": 10
+          },
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 8388608,
+            "hooks": "0x0000000aa8c2fb9b232f78d2b286dc2ae53bfad4",
+            "pool_id": "0xf4cea555f4656f4561ecd2a74ec2673331779220cd60686514983edb16d027f3",
+            "tick_spacing": 10
+          }
+        ],
+        "kind": "Direct",
+        "start_currency": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+      },
+      "route_id": 33,
+      "status": "quote_error"
+    },
+    {
+      "amount_in": "3335151667877",
+      "error": "V4Quoter.quoteExactInput failed: server returned an error response: error code 3: execution reverted: custom error 0x6190b2b0: 0000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000010490bfb8650000000000000000000000000000000aa8c2fb9b232f78d2b286dc2ae53bfad4575e24b400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008000000000000000000000000000000000000000000000000000000000000000c000000000000000000000000000000000000000000000000000000000000000041e8107a0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000004a9e35b2f0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, data: \"0x6190b2b00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000010490bfb8650000000000000000000000000000000aa8c2fb9b232f78d2b286dc2ae53bfad4575e24b400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008000000000000000000000000000000000000000000000000000000000000000c000000000000000000000000000000000000000000000000000000000000000041e8107a0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000004a9e35b2f0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\"",
+      "grid_ppm": 100,
+      "quote_elapsed_ms": 0,
+      "route": {
+        "hops": [
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 500,
+            "hooks": "0x0000000000000000000000000000000000000000",
+            "pool_id": "0x4f88f7c99022eace4740c6898f59ce6a2e798a1e64ce54589720b7153eb224a7",
+            "tick_spacing": 10
+          },
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 8388608,
+            "hooks": "0x0000000aa8c2fb9b232f78d2b286dc2ae53bfad4",
+            "pool_id": "0xf4cea555f4656f4561ecd2a74ec2673331779220cd60686514983edb16d027f3",
+            "tick_spacing": 10
+          }
+        ],
+        "kind": "Direct",
+        "start_currency": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+      },
+      "route_id": 33,
+      "status": "quote_error"
+    },
+    {
+      "amount_in": "788",
+      "error": "V4Quoter.quoteExactInput failed: server returned an error response: error code 3: execution reverted: custom error 0x6190b2b0: 0000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000010490bfb8650000000000000000000000000000000aa8c2fb9b232f78d2b286dc2ae53bfad4575e24b400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008000000000000000000000000000000000000000000000000000000000000000c000000000000000000000000000000000000000000000000000000000000000041e8107a0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000004a9e35b2f0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, data: \"0x6190b2b00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000010490bfb8650000000000000000000000000000000aa8c2fb9b232f78d2b286dc2ae53bfad4575e24b400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008000000000000000000000000000000000000000000000000000000000000000c000000000000000000000000000000000000000000000000000000000000000041e8107a0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000004a9e35b2f0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\"",
+      "grid_ppm": 10,
+      "quote_elapsed_ms": 0,
+      "route": {
+        "hops": [
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 8388608,
+            "hooks": "0x0000000aa8c2fb9b232f78d2b286dc2ae53bfad4",
+            "pool_id": "0xf4cea555f4656f4561ecd2a74ec2673331779220cd60686514983edb16d027f3",
+            "tick_spacing": 10
+          },
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 500,
+            "hooks": "0x0000000000000000000000000000000000000000",
+            "pool_id": "0x4f88f7c99022eace4740c6898f59ce6a2e798a1e64ce54589720b7153eb224a7",
+            "tick_spacing": 10
+          }
+        ],
+        "kind": "Reverse",
+        "start_currency": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+      },
+      "route_id": 34,
+      "status": "quote_error"
+    },
+    {
+      "amount_in": "3941",
+      "error": "V4Quoter.quoteExactInput failed: server returned an error response: error code 3: execution reverted: custom error 0x6190b2b0: 0000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000010490bfb8650000000000000000000000000000000aa8c2fb9b232f78d2b286dc2ae53bfad4575e24b400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008000000000000000000000000000000000000000000000000000000000000000c000000000000000000000000000000000000000000000000000000000000000041e8107a0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000004a9e35b2f0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, data: \"0x6190b2b00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000010490bfb8650000000000000000000000000000000aa8c2fb9b232f78d2b286dc2ae53bfad4575e24b400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008000000000000000000000000000000000000000000000000000000000000000c000000000000000000000000000000000000000000000000000000000000000041e8107a0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000004a9e35b2f0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\"",
+      "grid_ppm": 50,
+      "quote_elapsed_ms": 0,
+      "route": {
+        "hops": [
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 8388608,
+            "hooks": "0x0000000aa8c2fb9b232f78d2b286dc2ae53bfad4",
+            "pool_id": "0xf4cea555f4656f4561ecd2a74ec2673331779220cd60686514983edb16d027f3",
+            "tick_spacing": 10
+          },
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 500,
+            "hooks": "0x0000000000000000000000000000000000000000",
+            "pool_id": "0x4f88f7c99022eace4740c6898f59ce6a2e798a1e64ce54589720b7153eb224a7",
+            "tick_spacing": 10
+          }
+        ],
+        "kind": "Reverse",
+        "start_currency": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+      },
+      "route_id": 34,
+      "status": "quote_error"
+    },
+    {
+      "amount_in": "7883",
+      "error": "V4Quoter.quoteExactInput failed: server returned an error response: error code 3: execution reverted: custom error 0x6190b2b0: 0000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000010490bfb8650000000000000000000000000000000aa8c2fb9b232f78d2b286dc2ae53bfad4575e24b400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008000000000000000000000000000000000000000000000000000000000000000c000000000000000000000000000000000000000000000000000000000000000041e8107a0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000004a9e35b2f0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, data: \"0x6190b2b00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000010490bfb8650000000000000000000000000000000aa8c2fb9b232f78d2b286dc2ae53bfad4575e24b400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008000000000000000000000000000000000000000000000000000000000000000c000000000000000000000000000000000000000000000000000000000000000041e8107a0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000004a9e35b2f0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\"",
+      "grid_ppm": 100,
+      "quote_elapsed_ms": 0,
+      "route": {
+        "hops": [
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 8388608,
+            "hooks": "0x0000000aa8c2fb9b232f78d2b286dc2ae53bfad4",
+            "pool_id": "0xf4cea555f4656f4561ecd2a74ec2673331779220cd60686514983edb16d027f3",
+            "tick_spacing": 10
+          },
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 500,
+            "hooks": "0x0000000000000000000000000000000000000000",
+            "pool_id": "0x4f88f7c99022eace4740c6898f59ce6a2e798a1e64ce54589720b7153eb224a7",
+            "tick_spacing": 10
+          }
+        ],
+        "kind": "Reverse",
+        "start_currency": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+      },
+      "route_id": 34,
+      "status": "quote_error"
+    },
+    {
+      "amount_in": "333515166787",
+      "error": "V4Quoter.quoteExactInput failed: server returned an error response: error code 3: execution reverted: custom error 0x6190b2b0: 0000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000010490bfb865000000000000000000000000b9c4ce42c2e29132e207d29af6a7719065ca6aec575e24b400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008000000000000000000000000000000000000000000000000000000000000000c000000000000000000000000000000000000000000000000000000000000000041e8107a0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000004a9e35b2f0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, data: \"0x6190b2b00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000010490bfb865000000000000000000000000b9c4ce42c2e29132e207d29af6a7719065ca6aec575e24b400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008000000000000000000000000000000000000000000000000000000000000000c000000000000000000000000000000000000000000000000000000000000000041e8107a0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000004a9e35b2f0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\"",
+      "grid_ppm": 10,
+      "quote_elapsed_ms": 0,
+      "route": {
+        "hops": [
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 500,
+            "hooks": "0x0000000000000000000000000000000000000000",
+            "pool_id": "0x4f88f7c99022eace4740c6898f59ce6a2e798a1e64ce54589720b7153eb224a7",
+            "tick_spacing": 10
+          },
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 8388608,
+            "hooks": "0xb9c4ce42c2e29132e207d29af6a7719065ca6aec",
+            "pool_id": "0x93c94b1dfdd338d2325d8f04db8f8f7057dd85ffba6cda061d3744bc1e4ed7b9",
+            "tick_spacing": 10
+          }
+        ],
+        "kind": "Direct",
+        "start_currency": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+      },
+      "route_id": 37,
+      "status": "quote_error"
+    },
+    {
+      "amount_in": "1667575833938",
+      "error": "V4Quoter.quoteExactInput failed: server returned an error response: error code 3: execution reverted: custom error 0x6190b2b0: 0000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000010490bfb865000000000000000000000000b9c4ce42c2e29132e207d29af6a7719065ca6aec575e24b400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008000000000000000000000000000000000000000000000000000000000000000c000000000000000000000000000000000000000000000000000000000000000041e8107a0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000004a9e35b2f0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, data: \"0x6190b2b00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000010490bfb865000000000000000000000000b9c4ce42c2e29132e207d29af6a7719065ca6aec575e24b400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008000000000000000000000000000000000000000000000000000000000000000c000000000000000000000000000000000000000000000000000000000000000041e8107a0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000004a9e35b2f0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\"",
+      "grid_ppm": 50,
+      "quote_elapsed_ms": 0,
+      "route": {
+        "hops": [
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 500,
+            "hooks": "0x0000000000000000000000000000000000000000",
+            "pool_id": "0x4f88f7c99022eace4740c6898f59ce6a2e798a1e64ce54589720b7153eb224a7",
+            "tick_spacing": 10
+          },
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 8388608,
+            "hooks": "0xb9c4ce42c2e29132e207d29af6a7719065ca6aec",
+            "pool_id": "0x93c94b1dfdd338d2325d8f04db8f8f7057dd85ffba6cda061d3744bc1e4ed7b9",
+            "tick_spacing": 10
+          }
+        ],
+        "kind": "Direct",
+        "start_currency": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+      },
+      "route_id": 37,
+      "status": "quote_error"
+    },
+    {
+      "amount_in": "3335151667877",
+      "error": "V4Quoter.quoteExactInput failed: server returned an error response: error code 3: execution reverted: custom error 0x6190b2b0: 0000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000010490bfb865000000000000000000000000b9c4ce42c2e29132e207d29af6a7719065ca6aec575e24b400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008000000000000000000000000000000000000000000000000000000000000000c000000000000000000000000000000000000000000000000000000000000000041e8107a0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000004a9e35b2f0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, data: \"0x6190b2b00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000010490bfb865000000000000000000000000b9c4ce42c2e29132e207d29af6a7719065ca6aec575e24b400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008000000000000000000000000000000000000000000000000000000000000000c000000000000000000000000000000000000000000000000000000000000000041e8107a0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000004a9e35b2f0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\"",
+      "grid_ppm": 100,
+      "quote_elapsed_ms": 0,
+      "route": {
+        "hops": [
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 500,
+            "hooks": "0x0000000000000000000000000000000000000000",
+            "pool_id": "0x4f88f7c99022eace4740c6898f59ce6a2e798a1e64ce54589720b7153eb224a7",
+            "tick_spacing": 10
+          },
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 8388608,
+            "hooks": "0xb9c4ce42c2e29132e207d29af6a7719065ca6aec",
+            "pool_id": "0x93c94b1dfdd338d2325d8f04db8f8f7057dd85ffba6cda061d3744bc1e4ed7b9",
+            "tick_spacing": 10
+          }
+        ],
+        "kind": "Direct",
+        "start_currency": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+      },
+      "route_id": 37,
+      "status": "quote_error"
+    },
+    {
+      "amount_in": "788",
+      "error": "V4Quoter.quoteExactInput failed: server returned an error response: error code 3: execution reverted: custom error 0x6190b2b0: 0000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000010490bfb865000000000000000000000000b9c4ce42c2e29132e207d29af6a7719065ca6aec575e24b400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008000000000000000000000000000000000000000000000000000000000000000c000000000000000000000000000000000000000000000000000000000000000041e8107a0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000004a9e35b2f0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, data: \"0x6190b2b00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000010490bfb865000000000000000000000000b9c4ce42c2e29132e207d29af6a7719065ca6aec575e24b400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008000000000000000000000000000000000000000000000000000000000000000c000000000000000000000000000000000000000000000000000000000000000041e8107a0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000004a9e35b2f0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\"",
+      "grid_ppm": 10,
+      "quote_elapsed_ms": 0,
+      "route": {
+        "hops": [
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 8388608,
+            "hooks": "0xb9c4ce42c2e29132e207d29af6a7719065ca6aec",
+            "pool_id": "0x93c94b1dfdd338d2325d8f04db8f8f7057dd85ffba6cda061d3744bc1e4ed7b9",
+            "tick_spacing": 10
+          },
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 500,
+            "hooks": "0x0000000000000000000000000000000000000000",
+            "pool_id": "0x4f88f7c99022eace4740c6898f59ce6a2e798a1e64ce54589720b7153eb224a7",
+            "tick_spacing": 10
+          }
+        ],
+        "kind": "Reverse",
+        "start_currency": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+      },
+      "route_id": 38,
+      "status": "quote_error"
+    },
+    {
+      "amount_in": "3941",
+      "error": "V4Quoter.quoteExactInput failed: server returned an error response: error code 3: execution reverted: custom error 0x6190b2b0: 0000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000010490bfb865000000000000000000000000b9c4ce42c2e29132e207d29af6a7719065ca6aec575e24b400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008000000000000000000000000000000000000000000000000000000000000000c000000000000000000000000000000000000000000000000000000000000000041e8107a0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000004a9e35b2f0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, data: \"0x6190b2b00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000010490bfb865000000000000000000000000b9c4ce42c2e29132e207d29af6a7719065ca6aec575e24b400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008000000000000000000000000000000000000000000000000000000000000000c000000000000000000000000000000000000000000000000000000000000000041e8107a0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000004a9e35b2f0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\"",
+      "grid_ppm": 50,
+      "quote_elapsed_ms": 0,
+      "route": {
+        "hops": [
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 8388608,
+            "hooks": "0xb9c4ce42c2e29132e207d29af6a7719065ca6aec",
+            "pool_id": "0x93c94b1dfdd338d2325d8f04db8f8f7057dd85ffba6cda061d3744bc1e4ed7b9",
+            "tick_spacing": 10
+          },
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 500,
+            "hooks": "0x0000000000000000000000000000000000000000",
+            "pool_id": "0x4f88f7c99022eace4740c6898f59ce6a2e798a1e64ce54589720b7153eb224a7",
+            "tick_spacing": 10
+          }
+        ],
+        "kind": "Reverse",
+        "start_currency": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+      },
+      "route_id": 38,
+      "status": "quote_error"
+    },
+    {
+      "amount_in": "7883",
+      "error": "V4Quoter.quoteExactInput failed: server returned an error response: error code 3: execution reverted: custom error 0x6190b2b0: 0000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000010490bfb865000000000000000000000000b9c4ce42c2e29132e207d29af6a7719065ca6aec575e24b400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008000000000000000000000000000000000000000000000000000000000000000c000000000000000000000000000000000000000000000000000000000000000041e8107a0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000004a9e35b2f0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, data: \"0x6190b2b00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000010490bfb865000000000000000000000000b9c4ce42c2e29132e207d29af6a7719065ca6aec575e24b400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008000000000000000000000000000000000000000000000000000000000000000c000000000000000000000000000000000000000000000000000000000000000041e8107a0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000004a9e35b2f0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\"",
+      "grid_ppm": 100,
+      "quote_elapsed_ms": 0,
+      "route": {
+        "hops": [
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 8388608,
+            "hooks": "0xb9c4ce42c2e29132e207d29af6a7719065ca6aec",
+            "pool_id": "0x93c94b1dfdd338d2325d8f04db8f8f7057dd85ffba6cda061d3744bc1e4ed7b9",
+            "tick_spacing": 10
+          },
+          {
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 500,
+            "hooks": "0x0000000000000000000000000000000000000000",
+            "pool_id": "0x4f88f7c99022eace4740c6898f59ce6a2e798a1e64ce54589720b7153eb224a7",
+            "tick_spacing": 10
+          }
+        ],
+        "kind": "Reverse",
+        "start_currency": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+      },
+      "route_id": 38,
+      "status": "quote_error"
+    }
+  ],
+  "fork_block": 26290003,
+  "mode": "block_start_replay",
+  "proxy_transaction": {
+    "amount0": -78839872,
+    "amount1": 33351516678771549,
+    "amount_in": 78839872,
+    "block_number": 26290004,
+    "log_index": 116,
+    "transaction_hash": "0xe7aa28b70f3e9c2f36acfaf4d10e784327da3ab5984cc9f9f5f2bf99c5e4b1c9",
+    "transaction_index": 9,
+    "zero_for_one": true
+  },
+  "replayed_amount0": "-78839872",
+  "replayed_amount1": "33351516811011613",
+  "sqrt_price_after": "1629694479507633045649360366738397",
+  "sqrt_price_before": "1630400020512773146889699240185228",
+  "swap_sender": "0x28c6c06298d514db089934071355e5743bf21d60",
+  "transaction_plan_index": 0
+}
