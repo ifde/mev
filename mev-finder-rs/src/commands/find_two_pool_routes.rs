@@ -16,7 +16,9 @@ pub async fn run(args: FindTwoPoolRoutesArgs) -> Result<()> {
         api_key: search.api_key.clone(),
         rpc_url: search.rpc_url.clone(),
         state_view: search.state_view,
-        analysis_block: search.analysis_block,
+        analysis_block: search.analysis_block.unwrap_or(search.to_block),
+        from_block: search.from_block,
+        to_block: search.to_block,
         token_a: search.token_a,
         token_b: search.token_b,
         proxy_pool_id: None,
@@ -29,8 +31,11 @@ pub async fn run(args: FindTwoPoolRoutesArgs) -> Result<()> {
         api_key: search.api_key,
         rpc_url: search.rpc_url,
         state_view: search.state_view,
-        analysis_block: search.analysis_block,
+        analysis_block: search.analysis_block.unwrap_or(search.to_block),
+        from_block: search.from_block,
+        to_block: search.to_block,
         proxy_pool: proxy.pool,
+        intermediate_tokens: Vec::new(),
         max_reference_pools: MAX_REFERENCE_POOL_CANDIDATES,
     })
     .await?;

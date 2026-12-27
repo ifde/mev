@@ -21,12 +21,13 @@
 */
 // ==============================
 
-use alloy::primitives::{Address, B256};
+use alloy::primitives::{Address, B256, utils::format_units};
 use anyhow::{Result, bail};
 use serde::{Deserialize, Serialize};
 
 use crate::{
     cache,
+    constants::USD_VOLUME_DECIMALS,
     gateways::{
         state_view::{PoolState, load_pool_state},
         subgraph::SubgraphClient,
@@ -34,7 +35,7 @@ use crate::{
     pools::{
         discovery::{FindPoolsForTokensRequest, find_pools_for_tokens},
         key::pool_id_from_key, // функция, которая вычисляет poolId по полученным параметрам пула
-        queries::FIND_ACTIVE_POOLS_FOR_TOKENS,
+        queries::FIND_REFERENCE_POOL_CANDIDATES,
     },
     find_proxy_pool::ProxyPool,
 };
@@ -52,6 +53,8 @@ pub struct ReferencePool {
     pub active_liquidity: u128,
     pub total_value_locked_usd: String,
     pub tx_count: u64,
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub volume_usd: String,
 }
 
 pub struct ReferenceSearchRequest {
@@ -60,7 +63,10 @@ pub struct ReferenceSearchRequest {
     pub rpc_url: String,
     pub state_view: Address,
     pub analysis_block: u64,
+    pub from_block: u64,
+    pub to_block: u64,
     pub proxy_pool: ProxyPool,
+    pub intermediate_tokens: Vec<Address>,
     pub max_reference_pools: usize,
 }
 
@@ -78,7 +84,6 @@ pub struct ReferenceSearchResult {
     pub cache_hit: bool,
 }
 
-// функция нуждается в доработке: возможность добавить искать пулы с другими парами токенов (для маршрутов длины 3). 
 pub async fn find_validated_reference_pools(
     request: ReferenceSearchRequest,
 ) -> Result<ReferenceSearchResult> {
@@ -102,13 +107,23 @@ pub async fn find_validated_reference_pools(
     let cache_request = (
         request.state_view,
         request.analysis_block,
+        request.from_block,
+        request.to_block,
         request.proxy_pool,
         request.max_reference_pools,
     );
-    let cached = cache::load_or_compute("reference-pools-v2", &cache_request, || {
-        find_validated_reference_pools_uncached(request)
-    })
-    .await?;
+    let cached = if request.intermediate_tokens.is_empty() {
+        cache::load_or_compute("reference-pools-by-volume-v1", &cache_request, || {
+            find_validated_reference_pools_uncached(request)
+        })
+        .await?
+    } else {
+        let key = (cache_request, request.intermediate_tokens.clone());
+        cache::load_or_compute("reference-pools-by-volume-intermediate-v1", &key, || {
+            find_validated_reference_pools_uncached(request)
+        })
+        .await?
+    };
 
     let mut result = cached.value;
     result.cache_hit = cached.cache_hit;
@@ -124,31 +139,45 @@ async fn find_validated_reference_pools_uncached(
         rpc_url,
         state_view,
         analysis_block,
+        from_block,
+        to_block,
         proxy_pool,
+        intermediate_tokens,
         max_reference_pools,
     } = request;
 
     // Клиент знает только, как отправить GraphQL-запрос.
     // Кверя и правила отбора пула принадлежат модулю pools.
     let client = SubgraphClient::new(subgraph_url, api_key);
-    let candidates = find_pools_for_tokens(FindPoolsForTokensRequest {
-        client: &client,
-        query: FIND_ACTIVE_POOLS_FOR_TOKENS, // этот запрос тоже фильрует по убыванию ликвидности 
-        currency0: proxy_pool.currency0,
-        currency1: proxy_pool.currency1,
-        hooks: None,
-        limit: max_reference_pools,
-    })
-    .await?;
+    let mut pairs = vec![(proxy_pool.currency0, proxy_pool.currency1)];
+    for token in intermediate_tokens {
+        for endpoint in [proxy_pool.currency0, proxy_pool.currency1] {
+            pairs.push((endpoint.min(token), endpoint.max(token)));
+        }
+    }
+    let mut candidates = Vec::new();
+    for (currency0, currency1) in pairs {
+        candidates.extend(
+            find_pools_for_tokens(FindPoolsForTokensRequest {
+                client: &client,
+                query: FIND_REFERENCE_POOL_CANDIDATES,
+                currency0,
+                currency1,
+                hooks: None,
+                from_block,
+                to_block,
+            })
+            .await?
+            .into_iter()
+            .filter(|pool| pool.pool_id != proxy_pool.pool_id) // proxy не может быть reference
+            .take(max_reference_pools),
+        );
+    }
 
     let discovered_count = candidates.len();
     let mut reference_pools = Vec::new();
 
     for candidate in candidates {
-        if candidate.pool_id == proxy_pool.pool_id {
-            continue; // наш прокси пул не может быть референс пулом
-        }
-
         let pool = ReferencePool {
             pool_id: candidate.pool_id,
             currency0: candidate.currency0,
@@ -159,6 +188,7 @@ async fn find_validated_reference_pools_uncached(
             active_liquidity: candidate.subgraph_liquidity,
             total_value_locked_usd: candidate.total_value_locked_usd,
             tx_count: candidate.tx_count,
+            volume_usd: format_units(candidate.volume_usd, USD_VOLUME_DECIMALS)?,
         };
 
         let computed_pool_id = pool_id_from_key(

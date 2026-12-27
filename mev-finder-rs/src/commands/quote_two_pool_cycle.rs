@@ -19,7 +19,9 @@ pub async fn run(args: QuoteTwoPoolCycleArgs) -> Result<()> {
         api_key: search.api_key.clone(),
         rpc_url: search.rpc_url.clone(),
         state_view: search.state_view,
-        analysis_block: search.analysis_block,
+        analysis_block: search.analysis_block.unwrap_or(search.to_block),
+        from_block: search.from_block,
+        to_block: search.to_block,
         token_a: search.token_a,
         token_b: search.token_b,
         proxy_pool_id: None,
@@ -34,8 +36,11 @@ pub async fn run(args: QuoteTwoPoolCycleArgs) -> Result<()> {
         api_key: search.api_key,
         rpc_url: search.rpc_url.clone(), // клонируем, так как далее будем еще раз использовать это поле
         state_view: search.state_view,
-        analysis_block: search.analysis_block,
+        analysis_block: search.analysis_block.unwrap_or(search.to_block),
+        from_block: search.from_block,
+        to_block: search.to_block,
         proxy_pool,
+        intermediate_tokens: Vec::new(),
         max_reference_pools: MAX_REFERENCE_POOL_CANDIDATES,
     })
     .await?;
@@ -62,7 +67,7 @@ pub async fn run(args: QuoteTwoPoolCycleArgs) -> Result<()> {
         Some(url) => (url, BlockId::latest()),
         None => (
             search.rpc_url.as_str(),
-            BlockId::number(search.analysis_block),
+            BlockId::number(search.analysis_block.unwrap_or(search.to_block)),
         ),
     };
     let quote = quote_exact_input(quote_rpc_url, args.quoter, params, quote_block).await?;
@@ -73,7 +78,7 @@ pub async fn run(args: QuoteTwoPoolCycleArgs) -> Result<()> {
         format!("-{}", args.amount_in - quote.amount_out)
     };
 
-    println!("analysis_block={}", search.analysis_block);
+    println!("analysis_block={}", search.analysis_block.unwrap_or(search.to_block));
     println!("quote_block={quote_block:?}");
     println!("proxy_pool_id={}", proxy_pool.pool_id);
     println!("reference_pool_id={}", reference.pool.pool_id); // первый найденный референс пул 

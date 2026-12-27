@@ -17,5 +17,6 @@ pub async fn run(args: ExecuteTransactionArgs) -> Result<()> {
         swap_artifact: args.swap_artifact,
         output: args.output,
     })
-    .await
+    .await?;
+    Ok(())
 }

@@ -14,6 +14,8 @@ pub async fn run(args: ListProxyTransactionsArgs) -> Result<()> {
         rpc_url: args.rpc_url.clone(),
         state_view: args.state_view,
         analysis_block: args.analysis_block,
+        from_block: args.from_block,
+        to_block: args.to_block,
         token_a: args.token_a,
         token_b: args.token_b,
         proxy_pool_id: None,

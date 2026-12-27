@@ -11,11 +11,10 @@ use serde::{Deserialize, Serialize};
 
 use crate::{
     cache,
+    constants::SELECTED_ROUTE_LIMIT,
     find_proxy_transactions::ProxyTransaction,
     route::Route,
 };
-
-const SELECTED_ROUTE_LIMIT: usize = 5;
 
 // это тот JSON result, который сохраняет модуль execute_transaction.rs 
 // там это просто JSON хардкод 
@@ -24,6 +23,7 @@ const SELECTED_ROUTE_LIMIT: usize = 5;
 #[derive(Deserialize)]
 struct TransactionResult {
     proxy_transaction: ProxyTransaction,
+    #[serde(default)] // У пропущенных proxy-транзакций нет котировок.
     evaluations: Vec<RouteEvaluationResult>,
 }
 
@@ -80,7 +80,9 @@ pub fn select_routes(run_dir: &Path) -> Result<SelectedRoutes> {
         .with_context(|| format!("failed to read results directory {}", results_dir.display()))?
     {
         let path = entry?.path();
-        if path.extension().and_then(|extension| extension.to_str()) != Some("json") {
+        if path.file_name().and_then(|name| name.to_str()) == Some("_summary.json")
+            || path.extension().and_then(|extension| extension.to_str()) != Some("json")
+        {
             continue;
         }
 

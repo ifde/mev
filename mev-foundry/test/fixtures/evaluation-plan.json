@@ -1,0 +1,5049 @@
+{
+  "schema_version": 1,
+  "chain_id": 1,
+  "analysis_block": 26319254,
+  "proxy_pool": {
+    "pool_id": "0xb9fd8b8b6580b80432037a379071b6fb22bbceff6bafbd57390889c01d8757b9",
+    "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+    "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+    "fee": 3000,
+    "tick_spacing": 60,
+    "hooks": "0x0000000000000000000000000000000000000000"
+  },
+  "reference_pools": [
+    {
+      "pool": {
+        "pool_id": "0x7749fc13f206b16110dd33ae46a554e536973ec176cc6c86c7859174e8c698f7",
+        "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+        "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+        "fee": 3000,
+        "tick_spacing": 1,
+        "hooks": "0x2a6c4fa316411e75cbb1e9297fde851cc8645040",
+        "active_liquidity": 9484372640340480,
+        "total_value_locked_usd": "23.05324064060590007174626453792229",
+        "tx_count": 84
+      },
+      "state": {
+        "sqrt_price_x96": "1670751460234971967269356847023783",
+        "tick": 199139,
+        "active_liquidity": 9484372640340480
+      }
+    },
+    {
+      "pool": {
+        "pool_id": "0xd181d9741befc6a241832f51de1554a3634b75f3b2ec5d73daa8e6da2e957f35",
+        "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+        "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+        "fee": 8388608,
+        "tick_spacing": 10,
+        "hooks": "0x23d11bf40eb3162de69924b6ca4960c0fa3e80c4",
+        "active_liquidity": 5184672520394104,
+        "total_value_locked_usd": "96881.67115371243036903526330109696",
+        "tx_count": 4002
+      },
+      "state": {
+        "sqrt_price_x96": "1663028221347438458746275971473640",
+        "tick": 199046,
+        "active_liquidity": 5186862196271407
+      }
+    },
+    {
+      "pool": {
+        "pool_id": "0x5a5c7cab5f55c7ea020e97d4fa6dd5d99270e56ce76afa61d8cbddec0af92060",
+        "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+        "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+        "fee": 200,
+        "tick_spacing": 4,
+        "hooks": "0x0000000000000000000000000000000000000000",
+        "active_liquidity": 3791610225456816,
+        "total_value_locked_usd": "-7226293109391.496638403356967245931",
+        "tx_count": 211614
+      },
+      "state": {
+        "sqrt_price_x96": "1662957121861352537678200858548233",
+        "tick": 199045,
+        "active_liquidity": 3622976403664752
+      }
+    },
+    {
+      "pool": {
+        "pool_id": "0x4f88f7c99022eace4740c6898f59ce6a2e798a1e64ce54589720b7153eb224a7",
+        "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+        "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+        "fee": 500,
+        "tick_spacing": 10,
+        "hooks": "0x0000000000000000000000000000000000000000",
+        "active_liquidity": 3466205345980144,
+        "total_value_locked_usd": "79291.27948273091352911581482018382",
+        "tx_count": 442664
+      },
+      "state": {
+        "sqrt_price_x96": "1663201486119228121127357328770254",
+        "tick": 199048,
+        "active_liquidity": 5006708802601625
+      }
+    },
+    {
+      "pool": {
+        "pool_id": "0xe500210c7ea6bfd9f69dce044b09ef384ec2b34832f132baec3b418208e3a657",
+        "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+        "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+        "fee": 8388608,
+        "tick_spacing": 10,
+        "hooks": "0x0000000aa232009084bd71a5797d089aa4edfad4",
+        "active_liquidity": 2436853446025320,
+        "total_value_locked_usd": "2774746.059200661547708496060759285",
+        "tx_count": 1192713
+      },
+      "state": {
+        "sqrt_price_x96": "1662800011506426903936886920418505",
+        "tick": 199043,
+        "active_liquidity": 610831921639235479
+      }
+    },
+    {
+      "pool": {
+        "pool_id": "0x50e1db04a00f99d8141db5d05285f3e34457ecb237a130d8407382e09970e2a5",
+        "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+        "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+        "fee": 8388608,
+        "tick_spacing": 1,
+        "hooks": "0x89ea496c2d7a8834b85249984dc0279eddaea080",
+        "active_liquidity": 23316772107919,
+        "total_value_locked_usd": "1319.619940665628462311200433526974",
+        "tx_count": 5197
+      },
+      "state": {
+        "sqrt_price_x96": "1663024430956879562293204082889059",
+        "tick": 199046,
+        "active_liquidity": 10758876991480497
+      }
+    },
+    {
+      "pool": {
+        "pool_id": "0x059d5267c2e24807e3d69b4c5aee49379bc389829d69f31046c094bb1ec3bd1f",
+        "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+        "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+        "fee": 3000,
+        "tick_spacing": 60,
+        "hooks": "0x0e6690b6bbcc55a8b7c7da2f0ee43e2e2bf840c0",
+        "active_liquidity": 17975995003848,
+        "total_value_locked_usd": "18.25920297367287718006468428010105",
+        "tx_count": 6
+      },
+      "state": {
+        "sqrt_price_x96": "1446501218297313956495264196223097",
+        "tick": 196256,
+        "active_liquidity": 17975995003848
+      }
+    },
+    {
+      "pool": {
+        "pool_id": "0x4cbcfc2138afac1dba3c480e5f4d3dbfab3f9c61da4b03869a9db28cd626ab9a",
+        "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+        "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+        "fee": 500,
+        "tick_spacing": 10,
+        "hooks": "0xa763653309d933bd286c3b1ecccc3be27bba40c4",
+        "active_liquidity": 118701079377,
+        "total_value_locked_usd": "0.566285765896545488360214056997699",
+        "tx_count": 10
+      },
+      "state": {
+        "sqrt_price_x96": "1614147985720349331410084368146600",
+        "tick": 198449,
+        "active_liquidity": 118701079377
+      }
+    },
+    {
+      "pool": {
+        "pool_id": "0x006a851ff44bec1bab3acc08f8e2e10dc2af06793accf014223de820ae58e3a6",
+        "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+        "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+        "fee": 3000,
+        "tick_spacing": 60,
+        "hooks": "0xecb727ba6ab4bdda4e0a4588340e2eda12bac0c0",
+        "active_liquidity": 84831035915,
+        "total_value_locked_usd": "0.2472860849142123735405681343813942",
+        "tx_count": 46
+      },
+      "state": {
+        "sqrt_price_x96": "1485221340982198305467455013999051",
+        "tick": 196784,
+        "active_liquidity": 84831035915
+      }
+    },
+    {
+      "pool": {
+        "pool_id": "0x47e76bcd20b63685e7230640057a14f6d86bb7f4cb64abb6eb7eb1010478d382",
+        "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+        "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+        "fee": 3000,
+        "tick_spacing": 1,
+        "hooks": "0xb39aa0fea3d8940c1106059460934ccfb0212088",
+        "active_liquidity": 20430622388,
+        "total_value_locked_usd": "2.002964335636623379887775119330421",
+        "tx_count": 1
+      },
+      "state": {
+        "sqrt_price_x96": "1618680670856367927148545290795341",
+        "tick": 198505,
+        "active_liquidity": 20430622388
+      }
+    },
+    {
+      "pool": {
+        "pool_id": "0xf4cea555f4656f4561ecd2a74ec2673331779220cd60686514983edb16d027f3",
+        "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+        "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+        "fee": 8388608,
+        "tick_spacing": 10,
+        "hooks": "0x0000000aa8c2fb9b232f78d2b286dc2ae53bfad4",
+        "active_liquidity": 19687480772,
+        "total_value_locked_usd": "95.26310585013317334003677148725897",
+        "tx_count": 153
+      },
+      "state": {
+        "sqrt_price_x96": "1559802926255277623926485674264292",
+        "tick": 197764,
+        "active_liquidity": 19687480772
+      }
+    },
+    {
+      "pool": {
+        "pool_id": "0x93c94b1dfdd338d2325d8f04db8f8f7057dd85ffba6cda061d3744bc1e4ed7b9",
+        "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+        "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+        "fee": 8388608,
+        "tick_spacing": 10,
+        "hooks": "0xb9c4ce42c2e29132e207d29af6a7719065ca6aec",
+        "active_liquidity": 2724805817,
+        "total_value_locked_usd": "0.5140911754922413833282281188957769",
+        "tx_count": 218
+      },
+      "state": {
+        "sqrt_price_x96": "1290815752286087269052831064975172",
+        "tick": 193978,
+        "active_liquidity": 2724805817
+      }
+    }
+  ],
+  "routes": [
+    {
+      "route_id": 0,
+      "route": {
+        "kind": "Direct",
+        "start_currency": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+        "hops": [
+          {
+            "pool_id": "0xb9fd8b8b6580b80432037a379071b6fb22bbceff6bafbd57390889c01d8757b9",
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 3000,
+            "tick_spacing": 60,
+            "hooks": "0x0000000000000000000000000000000000000000"
+          },
+          {
+            "pool_id": "0x7749fc13f206b16110dd33ae46a554e536973ec176cc6c86c7859174e8c698f7",
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 3000,
+            "tick_spacing": 1,
+            "hooks": "0x2a6c4fa316411e75cbb1e9297fde851cc8645040"
+          }
+        ]
+      }
+    },
+    {
+      "route_id": 1,
+      "route": {
+        "kind": "Direct",
+        "start_currency": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+        "hops": [
+          {
+            "pool_id": "0xb9fd8b8b6580b80432037a379071b6fb22bbceff6bafbd57390889c01d8757b9",
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 3000,
+            "tick_spacing": 60,
+            "hooks": "0x0000000000000000000000000000000000000000"
+          },
+          {
+            "pool_id": "0x7749fc13f206b16110dd33ae46a554e536973ec176cc6c86c7859174e8c698f7",
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 3000,
+            "tick_spacing": 1,
+            "hooks": "0x2a6c4fa316411e75cbb1e9297fde851cc8645040"
+          }
+        ]
+      }
+    },
+    {
+      "route_id": 2,
+      "route": {
+        "kind": "Reverse",
+        "start_currency": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+        "hops": [
+          {
+            "pool_id": "0x7749fc13f206b16110dd33ae46a554e536973ec176cc6c86c7859174e8c698f7",
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 3000,
+            "tick_spacing": 1,
+            "hooks": "0x2a6c4fa316411e75cbb1e9297fde851cc8645040"
+          },
+          {
+            "pool_id": "0xb9fd8b8b6580b80432037a379071b6fb22bbceff6bafbd57390889c01d8757b9",
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 3000,
+            "tick_spacing": 60,
+            "hooks": "0x0000000000000000000000000000000000000000"
+          }
+        ]
+      }
+    },
+    {
+      "route_id": 3,
+      "route": {
+        "kind": "Reverse",
+        "start_currency": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+        "hops": [
+          {
+            "pool_id": "0x7749fc13f206b16110dd33ae46a554e536973ec176cc6c86c7859174e8c698f7",
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 3000,
+            "tick_spacing": 1,
+            "hooks": "0x2a6c4fa316411e75cbb1e9297fde851cc8645040"
+          },
+          {
+            "pool_id": "0xb9fd8b8b6580b80432037a379071b6fb22bbceff6bafbd57390889c01d8757b9",
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 3000,
+            "tick_spacing": 60,
+            "hooks": "0x0000000000000000000000000000000000000000"
+          }
+        ]
+      }
+    },
+    {
+      "route_id": 4,
+      "route": {
+        "kind": "Direct",
+        "start_currency": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+        "hops": [
+          {
+            "pool_id": "0xb9fd8b8b6580b80432037a379071b6fb22bbceff6bafbd57390889c01d8757b9",
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 3000,
+            "tick_spacing": 60,
+            "hooks": "0x0000000000000000000000000000000000000000"
+          },
+          {
+            "pool_id": "0xd181d9741befc6a241832f51de1554a3634b75f3b2ec5d73daa8e6da2e957f35",
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 8388608,
+            "tick_spacing": 10,
+            "hooks": "0x23d11bf40eb3162de69924b6ca4960c0fa3e80c4"
+          }
+        ]
+      }
+    },
+    {
+      "route_id": 5,
+      "route": {
+        "kind": "Direct",
+        "start_currency": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+        "hops": [
+          {
+            "pool_id": "0xb9fd8b8b6580b80432037a379071b6fb22bbceff6bafbd57390889c01d8757b9",
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 3000,
+            "tick_spacing": 60,
+            "hooks": "0x0000000000000000000000000000000000000000"
+          },
+          {
+            "pool_id": "0xd181d9741befc6a241832f51de1554a3634b75f3b2ec5d73daa8e6da2e957f35",
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 8388608,
+            "tick_spacing": 10,
+            "hooks": "0x23d11bf40eb3162de69924b6ca4960c0fa3e80c4"
+          }
+        ]
+      }
+    },
+    {
+      "route_id": 6,
+      "route": {
+        "kind": "Reverse",
+        "start_currency": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+        "hops": [
+          {
+            "pool_id": "0xd181d9741befc6a241832f51de1554a3634b75f3b2ec5d73daa8e6da2e957f35",
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 8388608,
+            "tick_spacing": 10,
+            "hooks": "0x23d11bf40eb3162de69924b6ca4960c0fa3e80c4"
+          },
+          {
+            "pool_id": "0xb9fd8b8b6580b80432037a379071b6fb22bbceff6bafbd57390889c01d8757b9",
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 3000,
+            "tick_spacing": 60,
+            "hooks": "0x0000000000000000000000000000000000000000"
+          }
+        ]
+      }
+    },
+    {
+      "route_id": 7,
+      "route": {
+        "kind": "Reverse",
+        "start_currency": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+        "hops": [
+          {
+            "pool_id": "0xd181d9741befc6a241832f51de1554a3634b75f3b2ec5d73daa8e6da2e957f35",
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 8388608,
+            "tick_spacing": 10,
+            "hooks": "0x23d11bf40eb3162de69924b6ca4960c0fa3e80c4"
+          },
+          {
+            "pool_id": "0xb9fd8b8b6580b80432037a379071b6fb22bbceff6bafbd57390889c01d8757b9",
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 3000,
+            "tick_spacing": 60,
+            "hooks": "0x0000000000000000000000000000000000000000"
+          }
+        ]
+      }
+    },
+    {
+      "route_id": 8,
+      "route": {
+        "kind": "Direct",
+        "start_currency": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+        "hops": [
+          {
+            "pool_id": "0xb9fd8b8b6580b80432037a379071b6fb22bbceff6bafbd57390889c01d8757b9",
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 3000,
+            "tick_spacing": 60,
+            "hooks": "0x0000000000000000000000000000000000000000"
+          },
+          {
+            "pool_id": "0x5a5c7cab5f55c7ea020e97d4fa6dd5d99270e56ce76afa61d8cbddec0af92060",
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 200,
+            "tick_spacing": 4,
+            "hooks": "0x0000000000000000000000000000000000000000"
+          }
+        ]
+      }
+    },
+    {
+      "route_id": 9,
+      "route": {
+        "kind": "Direct",
+        "start_currency": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+        "hops": [
+          {
+            "pool_id": "0xb9fd8b8b6580b80432037a379071b6fb22bbceff6bafbd57390889c01d8757b9",
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 3000,
+            "tick_spacing": 60,
+            "hooks": "0x0000000000000000000000000000000000000000"
+          },
+          {
+            "pool_id": "0x5a5c7cab5f55c7ea020e97d4fa6dd5d99270e56ce76afa61d8cbddec0af92060",
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 200,
+            "tick_spacing": 4,
+            "hooks": "0x0000000000000000000000000000000000000000"
+          }
+        ]
+      }
+    },
+    {
+      "route_id": 10,
+      "route": {
+        "kind": "Reverse",
+        "start_currency": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+        "hops": [
+          {
+            "pool_id": "0x5a5c7cab5f55c7ea020e97d4fa6dd5d99270e56ce76afa61d8cbddec0af92060",
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 200,
+            "tick_spacing": 4,
+            "hooks": "0x0000000000000000000000000000000000000000"
+          },
+          {
+            "pool_id": "0xb9fd8b8b6580b80432037a379071b6fb22bbceff6bafbd57390889c01d8757b9",
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 3000,
+            "tick_spacing": 60,
+            "hooks": "0x0000000000000000000000000000000000000000"
+          }
+        ]
+      }
+    },
+    {
+      "route_id": 11,
+      "route": {
+        "kind": "Reverse",
+        "start_currency": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+        "hops": [
+          {
+            "pool_id": "0x5a5c7cab5f55c7ea020e97d4fa6dd5d99270e56ce76afa61d8cbddec0af92060",
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 200,
+            "tick_spacing": 4,
+            "hooks": "0x0000000000000000000000000000000000000000"
+          },
+          {
+            "pool_id": "0xb9fd8b8b6580b80432037a379071b6fb22bbceff6bafbd57390889c01d8757b9",
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 3000,
+            "tick_spacing": 60,
+            "hooks": "0x0000000000000000000000000000000000000000"
+          }
+        ]
+      }
+    },
+    {
+      "route_id": 12,
+      "route": {
+        "kind": "Direct",
+        "start_currency": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+        "hops": [
+          {
+            "pool_id": "0xb9fd8b8b6580b80432037a379071b6fb22bbceff6bafbd57390889c01d8757b9",
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 3000,
+            "tick_spacing": 60,
+            "hooks": "0x0000000000000000000000000000000000000000"
+          },
+          {
+            "pool_id": "0x4f88f7c99022eace4740c6898f59ce6a2e798a1e64ce54589720b7153eb224a7",
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 500,
+            "tick_spacing": 10,
+            "hooks": "0x0000000000000000000000000000000000000000"
+          }
+        ]
+      }
+    },
+    {
+      "route_id": 13,
+      "route": {
+        "kind": "Direct",
+        "start_currency": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+        "hops": [
+          {
+            "pool_id": "0xb9fd8b8b6580b80432037a379071b6fb22bbceff6bafbd57390889c01d8757b9",
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 3000,
+            "tick_spacing": 60,
+            "hooks": "0x0000000000000000000000000000000000000000"
+          },
+          {
+            "pool_id": "0x4f88f7c99022eace4740c6898f59ce6a2e798a1e64ce54589720b7153eb224a7",
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 500,
+            "tick_spacing": 10,
+            "hooks": "0x0000000000000000000000000000000000000000"
+          }
+        ]
+      }
+    },
+    {
+      "route_id": 14,
+      "route": {
+        "kind": "Reverse",
+        "start_currency": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+        "hops": [
+          {
+            "pool_id": "0x4f88f7c99022eace4740c6898f59ce6a2e798a1e64ce54589720b7153eb224a7",
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 500,
+            "tick_spacing": 10,
+            "hooks": "0x0000000000000000000000000000000000000000"
+          },
+          {
+            "pool_id": "0xb9fd8b8b6580b80432037a379071b6fb22bbceff6bafbd57390889c01d8757b9",
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 3000,
+            "tick_spacing": 60,
+            "hooks": "0x0000000000000000000000000000000000000000"
+          }
+        ]
+      }
+    },
+    {
+      "route_id": 15,
+      "route": {
+        "kind": "Reverse",
+        "start_currency": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+        "hops": [
+          {
+            "pool_id": "0x4f88f7c99022eace4740c6898f59ce6a2e798a1e64ce54589720b7153eb224a7",
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 500,
+            "tick_spacing": 10,
+            "hooks": "0x0000000000000000000000000000000000000000"
+          },
+          {
+            "pool_id": "0xb9fd8b8b6580b80432037a379071b6fb22bbceff6bafbd57390889c01d8757b9",
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 3000,
+            "tick_spacing": 60,
+            "hooks": "0x0000000000000000000000000000000000000000"
+          }
+        ]
+      }
+    },
+    {
+      "route_id": 16,
+      "route": {
+        "kind": "Direct",
+        "start_currency": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+        "hops": [
+          {
+            "pool_id": "0xb9fd8b8b6580b80432037a379071b6fb22bbceff6bafbd57390889c01d8757b9",
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 3000,
+            "tick_spacing": 60,
+            "hooks": "0x0000000000000000000000000000000000000000"
+          },
+          {
+            "pool_id": "0xe500210c7ea6bfd9f69dce044b09ef384ec2b34832f132baec3b418208e3a657",
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 8388608,
+            "tick_spacing": 10,
+            "hooks": "0x0000000aa232009084bd71a5797d089aa4edfad4"
+          }
+        ]
+      }
+    },
+    {
+      "route_id": 17,
+      "route": {
+        "kind": "Direct",
+        "start_currency": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+        "hops": [
+          {
+            "pool_id": "0xb9fd8b8b6580b80432037a379071b6fb22bbceff6bafbd57390889c01d8757b9",
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 3000,
+            "tick_spacing": 60,
+            "hooks": "0x0000000000000000000000000000000000000000"
+          },
+          {
+            "pool_id": "0xe500210c7ea6bfd9f69dce044b09ef384ec2b34832f132baec3b418208e3a657",
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 8388608,
+            "tick_spacing": 10,
+            "hooks": "0x0000000aa232009084bd71a5797d089aa4edfad4"
+          }
+        ]
+      }
+    },
+    {
+      "route_id": 18,
+      "route": {
+        "kind": "Reverse",
+        "start_currency": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+        "hops": [
+          {
+            "pool_id": "0xe500210c7ea6bfd9f69dce044b09ef384ec2b34832f132baec3b418208e3a657",
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 8388608,
+            "tick_spacing": 10,
+            "hooks": "0x0000000aa232009084bd71a5797d089aa4edfad4"
+          },
+          {
+            "pool_id": "0xb9fd8b8b6580b80432037a379071b6fb22bbceff6bafbd57390889c01d8757b9",
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 3000,
+            "tick_spacing": 60,
+            "hooks": "0x0000000000000000000000000000000000000000"
+          }
+        ]
+      }
+    },
+    {
+      "route_id": 19,
+      "route": {
+        "kind": "Reverse",
+        "start_currency": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+        "hops": [
+          {
+            "pool_id": "0xe500210c7ea6bfd9f69dce044b09ef384ec2b34832f132baec3b418208e3a657",
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 8388608,
+            "tick_spacing": 10,
+            "hooks": "0x0000000aa232009084bd71a5797d089aa4edfad4"
+          },
+          {
+            "pool_id": "0xb9fd8b8b6580b80432037a379071b6fb22bbceff6bafbd57390889c01d8757b9",
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 3000,
+            "tick_spacing": 60,
+            "hooks": "0x0000000000000000000000000000000000000000"
+          }
+        ]
+      }
+    },
+    {
+      "route_id": 20,
+      "route": {
+        "kind": "Direct",
+        "start_currency": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+        "hops": [
+          {
+            "pool_id": "0xb9fd8b8b6580b80432037a379071b6fb22bbceff6bafbd57390889c01d8757b9",
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 3000,
+            "tick_spacing": 60,
+            "hooks": "0x0000000000000000000000000000000000000000"
+          },
+          {
+            "pool_id": "0x50e1db04a00f99d8141db5d05285f3e34457ecb237a130d8407382e09970e2a5",
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 8388608,
+            "tick_spacing": 1,
+            "hooks": "0x89ea496c2d7a8834b85249984dc0279eddaea080"
+          }
+        ]
+      }
+    },
+    {
+      "route_id": 21,
+      "route": {
+        "kind": "Direct",
+        "start_currency": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+        "hops": [
+          {
+            "pool_id": "0xb9fd8b8b6580b80432037a379071b6fb22bbceff6bafbd57390889c01d8757b9",
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 3000,
+            "tick_spacing": 60,
+            "hooks": "0x0000000000000000000000000000000000000000"
+          },
+          {
+            "pool_id": "0x50e1db04a00f99d8141db5d05285f3e34457ecb237a130d8407382e09970e2a5",
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 8388608,
+            "tick_spacing": 1,
+            "hooks": "0x89ea496c2d7a8834b85249984dc0279eddaea080"
+          }
+        ]
+      }
+    },
+    {
+      "route_id": 22,
+      "route": {
+        "kind": "Reverse",
+        "start_currency": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+        "hops": [
+          {
+            "pool_id": "0x50e1db04a00f99d8141db5d05285f3e34457ecb237a130d8407382e09970e2a5",
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 8388608,
+            "tick_spacing": 1,
+            "hooks": "0x89ea496c2d7a8834b85249984dc0279eddaea080"
+          },
+          {
+            "pool_id": "0xb9fd8b8b6580b80432037a379071b6fb22bbceff6bafbd57390889c01d8757b9",
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 3000,
+            "tick_spacing": 60,
+            "hooks": "0x0000000000000000000000000000000000000000"
+          }
+        ]
+      }
+    },
+    {
+      "route_id": 23,
+      "route": {
+        "kind": "Reverse",
+        "start_currency": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+        "hops": [
+          {
+            "pool_id": "0x50e1db04a00f99d8141db5d05285f3e34457ecb237a130d8407382e09970e2a5",
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 8388608,
+            "tick_spacing": 1,
+            "hooks": "0x89ea496c2d7a8834b85249984dc0279eddaea080"
+          },
+          {
+            "pool_id": "0xb9fd8b8b6580b80432037a379071b6fb22bbceff6bafbd57390889c01d8757b9",
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 3000,
+            "tick_spacing": 60,
+            "hooks": "0x0000000000000000000000000000000000000000"
+          }
+        ]
+      }
+    },
+    {
+      "route_id": 24,
+      "route": {
+        "kind": "Direct",
+        "start_currency": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+        "hops": [
+          {
+            "pool_id": "0xb9fd8b8b6580b80432037a379071b6fb22bbceff6bafbd57390889c01d8757b9",
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 3000,
+            "tick_spacing": 60,
+            "hooks": "0x0000000000000000000000000000000000000000"
+          },
+          {
+            "pool_id": "0x059d5267c2e24807e3d69b4c5aee49379bc389829d69f31046c094bb1ec3bd1f",
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 3000,
+            "tick_spacing": 60,
+            "hooks": "0x0e6690b6bbcc55a8b7c7da2f0ee43e2e2bf840c0"
+          }
+        ]
+      }
+    },
+    {
+      "route_id": 25,
+      "route": {
+        "kind": "Direct",
+        "start_currency": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+        "hops": [
+          {
+            "pool_id": "0xb9fd8b8b6580b80432037a379071b6fb22bbceff6bafbd57390889c01d8757b9",
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 3000,
+            "tick_spacing": 60,
+            "hooks": "0x0000000000000000000000000000000000000000"
+          },
+          {
+            "pool_id": "0x059d5267c2e24807e3d69b4c5aee49379bc389829d69f31046c094bb1ec3bd1f",
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 3000,
+            "tick_spacing": 60,
+            "hooks": "0x0e6690b6bbcc55a8b7c7da2f0ee43e2e2bf840c0"
+          }
+        ]
+      }
+    },
+    {
+      "route_id": 26,
+      "route": {
+        "kind": "Reverse",
+        "start_currency": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+        "hops": [
+          {
+            "pool_id": "0x059d5267c2e24807e3d69b4c5aee49379bc389829d69f31046c094bb1ec3bd1f",
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 3000,
+            "tick_spacing": 60,
+            "hooks": "0x0e6690b6bbcc55a8b7c7da2f0ee43e2e2bf840c0"
+          },
+          {
+            "pool_id": "0xb9fd8b8b6580b80432037a379071b6fb22bbceff6bafbd57390889c01d8757b9",
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 3000,
+            "tick_spacing": 60,
+            "hooks": "0x0000000000000000000000000000000000000000"
+          }
+        ]
+      }
+    },
+    {
+      "route_id": 27,
+      "route": {
+        "kind": "Reverse",
+        "start_currency": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+        "hops": [
+          {
+            "pool_id": "0x059d5267c2e24807e3d69b4c5aee49379bc389829d69f31046c094bb1ec3bd1f",
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 3000,
+            "tick_spacing": 60,
+            "hooks": "0x0e6690b6bbcc55a8b7c7da2f0ee43e2e2bf840c0"
+          },
+          {
+            "pool_id": "0xb9fd8b8b6580b80432037a379071b6fb22bbceff6bafbd57390889c01d8757b9",
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 3000,
+            "tick_spacing": 60,
+            "hooks": "0x0000000000000000000000000000000000000000"
+          }
+        ]
+      }
+    },
+    {
+      "route_id": 28,
+      "route": {
+        "kind": "Direct",
+        "start_currency": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+        "hops": [
+          {
+            "pool_id": "0xb9fd8b8b6580b80432037a379071b6fb22bbceff6bafbd57390889c01d8757b9",
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 3000,
+            "tick_spacing": 60,
+            "hooks": "0x0000000000000000000000000000000000000000"
+          },
+          {
+            "pool_id": "0x4cbcfc2138afac1dba3c480e5f4d3dbfab3f9c61da4b03869a9db28cd626ab9a",
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 500,
+            "tick_spacing": 10,
+            "hooks": "0xa763653309d933bd286c3b1ecccc3be27bba40c4"
+          }
+        ]
+      }
+    },
+    {
+      "route_id": 29,
+      "route": {
+        "kind": "Direct",
+        "start_currency": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+        "hops": [
+          {
+            "pool_id": "0xb9fd8b8b6580b80432037a379071b6fb22bbceff6bafbd57390889c01d8757b9",
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 3000,
+            "tick_spacing": 60,
+            "hooks": "0x0000000000000000000000000000000000000000"
+          },
+          {
+            "pool_id": "0x4cbcfc2138afac1dba3c480e5f4d3dbfab3f9c61da4b03869a9db28cd626ab9a",
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 500,
+            "tick_spacing": 10,
+            "hooks": "0xa763653309d933bd286c3b1ecccc3be27bba40c4"
+          }
+        ]
+      }
+    },
+    {
+      "route_id": 30,
+      "route": {
+        "kind": "Reverse",
+        "start_currency": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+        "hops": [
+          {
+            "pool_id": "0x4cbcfc2138afac1dba3c480e5f4d3dbfab3f9c61da4b03869a9db28cd626ab9a",
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 500,
+            "tick_spacing": 10,
+            "hooks": "0xa763653309d933bd286c3b1ecccc3be27bba40c4"
+          },
+          {
+            "pool_id": "0xb9fd8b8b6580b80432037a379071b6fb22bbceff6bafbd57390889c01d8757b9",
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 3000,
+            "tick_spacing": 60,
+            "hooks": "0x0000000000000000000000000000000000000000"
+          }
+        ]
+      }
+    },
+    {
+      "route_id": 31,
+      "route": {
+        "kind": "Reverse",
+        "start_currency": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+        "hops": [
+          {
+            "pool_id": "0x4cbcfc2138afac1dba3c480e5f4d3dbfab3f9c61da4b03869a9db28cd626ab9a",
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 500,
+            "tick_spacing": 10,
+            "hooks": "0xa763653309d933bd286c3b1ecccc3be27bba40c4"
+          },
+          {
+            "pool_id": "0xb9fd8b8b6580b80432037a379071b6fb22bbceff6bafbd57390889c01d8757b9",
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 3000,
+            "tick_spacing": 60,
+            "hooks": "0x0000000000000000000000000000000000000000"
+          }
+        ]
+      }
+    },
+    {
+      "route_id": 32,
+      "route": {
+        "kind": "Direct",
+        "start_currency": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+        "hops": [
+          {
+            "pool_id": "0xb9fd8b8b6580b80432037a379071b6fb22bbceff6bafbd57390889c01d8757b9",
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 3000,
+            "tick_spacing": 60,
+            "hooks": "0x0000000000000000000000000000000000000000"
+          },
+          {
+            "pool_id": "0x006a851ff44bec1bab3acc08f8e2e10dc2af06793accf014223de820ae58e3a6",
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 3000,
+            "tick_spacing": 60,
+            "hooks": "0xecb727ba6ab4bdda4e0a4588340e2eda12bac0c0"
+          }
+        ]
+      }
+    },
+    {
+      "route_id": 33,
+      "route": {
+        "kind": "Direct",
+        "start_currency": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+        "hops": [
+          {
+            "pool_id": "0xb9fd8b8b6580b80432037a379071b6fb22bbceff6bafbd57390889c01d8757b9",
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 3000,
+            "tick_spacing": 60,
+            "hooks": "0x0000000000000000000000000000000000000000"
+          },
+          {
+            "pool_id": "0x006a851ff44bec1bab3acc08f8e2e10dc2af06793accf014223de820ae58e3a6",
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 3000,
+            "tick_spacing": 60,
+            "hooks": "0xecb727ba6ab4bdda4e0a4588340e2eda12bac0c0"
+          }
+        ]
+      }
+    },
+    {
+      "route_id": 34,
+      "route": {
+        "kind": "Reverse",
+        "start_currency": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+        "hops": [
+          {
+            "pool_id": "0x006a851ff44bec1bab3acc08f8e2e10dc2af06793accf014223de820ae58e3a6",
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 3000,
+            "tick_spacing": 60,
+            "hooks": "0xecb727ba6ab4bdda4e0a4588340e2eda12bac0c0"
+          },
+          {
+            "pool_id": "0xb9fd8b8b6580b80432037a379071b6fb22bbceff6bafbd57390889c01d8757b9",
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 3000,
+            "tick_spacing": 60,
+            "hooks": "0x0000000000000000000000000000000000000000"
+          }
+        ]
+      }
+    },
+    {
+      "route_id": 35,
+      "route": {
+        "kind": "Reverse",
+        "start_currency": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+        "hops": [
+          {
+            "pool_id": "0x006a851ff44bec1bab3acc08f8e2e10dc2af06793accf014223de820ae58e3a6",
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 3000,
+            "tick_spacing": 60,
+            "hooks": "0xecb727ba6ab4bdda4e0a4588340e2eda12bac0c0"
+          },
+          {
+            "pool_id": "0xb9fd8b8b6580b80432037a379071b6fb22bbceff6bafbd57390889c01d8757b9",
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 3000,
+            "tick_spacing": 60,
+            "hooks": "0x0000000000000000000000000000000000000000"
+          }
+        ]
+      }
+    },
+    {
+      "route_id": 36,
+      "route": {
+        "kind": "Direct",
+        "start_currency": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+        "hops": [
+          {
+            "pool_id": "0xb9fd8b8b6580b80432037a379071b6fb22bbceff6bafbd57390889c01d8757b9",
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 3000,
+            "tick_spacing": 60,
+            "hooks": "0x0000000000000000000000000000000000000000"
+          },
+          {
+            "pool_id": "0x47e76bcd20b63685e7230640057a14f6d86bb7f4cb64abb6eb7eb1010478d382",
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 3000,
+            "tick_spacing": 1,
+            "hooks": "0xb39aa0fea3d8940c1106059460934ccfb0212088"
+          }
+        ]
+      }
+    },
+    {
+      "route_id": 37,
+      "route": {
+        "kind": "Direct",
+        "start_currency": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+        "hops": [
+          {
+            "pool_id": "0xb9fd8b8b6580b80432037a379071b6fb22bbceff6bafbd57390889c01d8757b9",
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 3000,
+            "tick_spacing": 60,
+            "hooks": "0x0000000000000000000000000000000000000000"
+          },
+          {
+            "pool_id": "0x47e76bcd20b63685e7230640057a14f6d86bb7f4cb64abb6eb7eb1010478d382",
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 3000,
+            "tick_spacing": 1,
+            "hooks": "0xb39aa0fea3d8940c1106059460934ccfb0212088"
+          }
+        ]
+      }
+    },
+    {
+      "route_id": 38,
+      "route": {
+        "kind": "Reverse",
+        "start_currency": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+        "hops": [
+          {
+            "pool_id": "0x47e76bcd20b63685e7230640057a14f6d86bb7f4cb64abb6eb7eb1010478d382",
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 3000,
+            "tick_spacing": 1,
+            "hooks": "0xb39aa0fea3d8940c1106059460934ccfb0212088"
+          },
+          {
+            "pool_id": "0xb9fd8b8b6580b80432037a379071b6fb22bbceff6bafbd57390889c01d8757b9",
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 3000,
+            "tick_spacing": 60,
+            "hooks": "0x0000000000000000000000000000000000000000"
+          }
+        ]
+      }
+    },
+    {
+      "route_id": 39,
+      "route": {
+        "kind": "Reverse",
+        "start_currency": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+        "hops": [
+          {
+            "pool_id": "0x47e76bcd20b63685e7230640057a14f6d86bb7f4cb64abb6eb7eb1010478d382",
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 3000,
+            "tick_spacing": 1,
+            "hooks": "0xb39aa0fea3d8940c1106059460934ccfb0212088"
+          },
+          {
+            "pool_id": "0xb9fd8b8b6580b80432037a379071b6fb22bbceff6bafbd57390889c01d8757b9",
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 3000,
+            "tick_spacing": 60,
+            "hooks": "0x0000000000000000000000000000000000000000"
+          }
+        ]
+      }
+    },
+    {
+      "route_id": 40,
+      "route": {
+        "kind": "Direct",
+        "start_currency": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+        "hops": [
+          {
+            "pool_id": "0xb9fd8b8b6580b80432037a379071b6fb22bbceff6bafbd57390889c01d8757b9",
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 3000,
+            "tick_spacing": 60,
+            "hooks": "0x0000000000000000000000000000000000000000"
+          },
+          {
+            "pool_id": "0xf4cea555f4656f4561ecd2a74ec2673331779220cd60686514983edb16d027f3",
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 8388608,
+            "tick_spacing": 10,
+            "hooks": "0x0000000aa8c2fb9b232f78d2b286dc2ae53bfad4"
+          }
+        ]
+      }
+    },
+    {
+      "route_id": 41,
+      "route": {
+        "kind": "Direct",
+        "start_currency": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+        "hops": [
+          {
+            "pool_id": "0xb9fd8b8b6580b80432037a379071b6fb22bbceff6bafbd57390889c01d8757b9",
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 3000,
+            "tick_spacing": 60,
+            "hooks": "0x0000000000000000000000000000000000000000"
+          },
+          {
+            "pool_id": "0xf4cea555f4656f4561ecd2a74ec2673331779220cd60686514983edb16d027f3",
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 8388608,
+            "tick_spacing": 10,
+            "hooks": "0x0000000aa8c2fb9b232f78d2b286dc2ae53bfad4"
+          }
+        ]
+      }
+    },
+    {
+      "route_id": 42,
+      "route": {
+        "kind": "Reverse",
+        "start_currency": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+        "hops": [
+          {
+            "pool_id": "0xf4cea555f4656f4561ecd2a74ec2673331779220cd60686514983edb16d027f3",
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 8388608,
+            "tick_spacing": 10,
+            "hooks": "0x0000000aa8c2fb9b232f78d2b286dc2ae53bfad4"
+          },
+          {
+            "pool_id": "0xb9fd8b8b6580b80432037a379071b6fb22bbceff6bafbd57390889c01d8757b9",
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 3000,
+            "tick_spacing": 60,
+            "hooks": "0x0000000000000000000000000000000000000000"
+          }
+        ]
+      }
+    },
+    {
+      "route_id": 43,
+      "route": {
+        "kind": "Reverse",
+        "start_currency": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+        "hops": [
+          {
+            "pool_id": "0xf4cea555f4656f4561ecd2a74ec2673331779220cd60686514983edb16d027f3",
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 8388608,
+            "tick_spacing": 10,
+            "hooks": "0x0000000aa8c2fb9b232f78d2b286dc2ae53bfad4"
+          },
+          {
+            "pool_id": "0xb9fd8b8b6580b80432037a379071b6fb22bbceff6bafbd57390889c01d8757b9",
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 3000,
+            "tick_spacing": 60,
+            "hooks": "0x0000000000000000000000000000000000000000"
+          }
+        ]
+      }
+    },
+    {
+      "route_id": 44,
+      "route": {
+        "kind": "Direct",
+        "start_currency": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+        "hops": [
+          {
+            "pool_id": "0xb9fd8b8b6580b80432037a379071b6fb22bbceff6bafbd57390889c01d8757b9",
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 3000,
+            "tick_spacing": 60,
+            "hooks": "0x0000000000000000000000000000000000000000"
+          },
+          {
+            "pool_id": "0x93c94b1dfdd338d2325d8f04db8f8f7057dd85ffba6cda061d3744bc1e4ed7b9",
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 8388608,
+            "tick_spacing": 10,
+            "hooks": "0xb9c4ce42c2e29132e207d29af6a7719065ca6aec"
+          }
+        ]
+      }
+    },
+    {
+      "route_id": 45,
+      "route": {
+        "kind": "Direct",
+        "start_currency": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+        "hops": [
+          {
+            "pool_id": "0xb9fd8b8b6580b80432037a379071b6fb22bbceff6bafbd57390889c01d8757b9",
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 3000,
+            "tick_spacing": 60,
+            "hooks": "0x0000000000000000000000000000000000000000"
+          },
+          {
+            "pool_id": "0x93c94b1dfdd338d2325d8f04db8f8f7057dd85ffba6cda061d3744bc1e4ed7b9",
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 8388608,
+            "tick_spacing": 10,
+            "hooks": "0xb9c4ce42c2e29132e207d29af6a7719065ca6aec"
+          }
+        ]
+      }
+    },
+    {
+      "route_id": 46,
+      "route": {
+        "kind": "Reverse",
+        "start_currency": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+        "hops": [
+          {
+            "pool_id": "0x93c94b1dfdd338d2325d8f04db8f8f7057dd85ffba6cda061d3744bc1e4ed7b9",
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 8388608,
+            "tick_spacing": 10,
+            "hooks": "0xb9c4ce42c2e29132e207d29af6a7719065ca6aec"
+          },
+          {
+            "pool_id": "0xb9fd8b8b6580b80432037a379071b6fb22bbceff6bafbd57390889c01d8757b9",
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 3000,
+            "tick_spacing": 60,
+            "hooks": "0x0000000000000000000000000000000000000000"
+          }
+        ]
+      }
+    },
+    {
+      "route_id": 47,
+      "route": {
+        "kind": "Reverse",
+        "start_currency": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+        "hops": [
+          {
+            "pool_id": "0x93c94b1dfdd338d2325d8f04db8f8f7057dd85ffba6cda061d3744bc1e4ed7b9",
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 8388608,
+            "tick_spacing": 10,
+            "hooks": "0xb9c4ce42c2e29132e207d29af6a7719065ca6aec"
+          },
+          {
+            "pool_id": "0xb9fd8b8b6580b80432037a379071b6fb22bbceff6bafbd57390889c01d8757b9",
+            "currency0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "fee": 3000,
+            "tick_spacing": 60,
+            "hooks": "0x0000000000000000000000000000000000000000"
+          }
+        ]
+      }
+    }
+  ],
+  "transaction_plans": [
+    {
+      "proxy_transaction": {
+        "block_number": 26290549,
+        "transaction_index": 1,
+        "transaction_hash": "0x0aa4614013507a3a33bb6e2d5ebe72735e8ee84596a5533fb5e25e39925fcecd",
+        "log_index": 8,
+        "zero_for_one": true,
+        "amount_in": 1197842,
+        "amount0": 1197842,
+        "amount1": -9714436720075787
+      },
+      "route_evaluations": [
+        {
+          "route_id": 1,
+          "amount_anchor": 9714436720075787,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 2,
+          "amount_anchor": 1197842,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 5,
+          "amount_anchor": 9714436720075787,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 6,
+          "amount_anchor": 1197842,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 9,
+          "amount_anchor": 9714436720075787,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 10,
+          "amount_anchor": 1197842,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 13,
+          "amount_anchor": 9714436720075787,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 14,
+          "amount_anchor": 1197842,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 17,
+          "amount_anchor": 9714436720075787,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 18,
+          "amount_anchor": 1197842,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 21,
+          "amount_anchor": 9714436720075787,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 22,
+          "amount_anchor": 1197842,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 25,
+          "amount_anchor": 9714436720075787,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 26,
+          "amount_anchor": 1197842,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 29,
+          "amount_anchor": 9714436720075787,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 30,
+          "amount_anchor": 1197842,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 33,
+          "amount_anchor": 9714436720075787,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 34,
+          "amount_anchor": 1197842,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 37,
+          "amount_anchor": 9714436720075787,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 38,
+          "amount_anchor": 1197842,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 41,
+          "amount_anchor": 9714436720075787,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 42,
+          "amount_anchor": 1197842,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 45,
+          "amount_anchor": 9714436720075787,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 46,
+          "amount_anchor": 1197842,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        }
+      ]
+    },
+    {
+      "proxy_transaction": {
+        "block_number": 26290549,
+        "transaction_index": 2,
+        "transaction_hash": "0x3d12817a376a6adf4eea853ed1d2aff6502d12f4190bd1c251a39ccf8a959cb6",
+        "log_index": 16,
+        "zero_for_one": false,
+        "amount_in": 9680769425540087,
+        "amount0": -1202867,
+        "amount1": 9680769425540087
+      },
+      "route_evaluations": [
+        {
+          "route_id": 0,
+          "amount_anchor": 1202867,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 3,
+          "amount_anchor": 9680769425540087,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 4,
+          "amount_anchor": 1202867,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 7,
+          "amount_anchor": 9680769425540087,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 8,
+          "amount_anchor": 1202867,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 11,
+          "amount_anchor": 9680769425540087,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 12,
+          "amount_anchor": 1202867,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 15,
+          "amount_anchor": 9680769425540087,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 16,
+          "amount_anchor": 1202867,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 19,
+          "amount_anchor": 9680769425540087,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 20,
+          "amount_anchor": 1202867,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 23,
+          "amount_anchor": 9680769425540087,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 24,
+          "amount_anchor": 1202867,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 27,
+          "amount_anchor": 9680769425540087,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 28,
+          "amount_anchor": 1202867,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 31,
+          "amount_anchor": 9680769425540087,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 32,
+          "amount_anchor": 1202867,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 35,
+          "amount_anchor": 9680769425540087,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 36,
+          "amount_anchor": 1202867,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 39,
+          "amount_anchor": 9680769425540087,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 40,
+          "amount_anchor": 1202867,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 43,
+          "amount_anchor": 9680769425540087,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 44,
+          "amount_anchor": 1202867,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 47,
+          "amount_anchor": 9680769425540087,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        }
+      ]
+    },
+    {
+      "proxy_transaction": {
+        "block_number": 26319087,
+        "transaction_index": 14,
+        "transaction_hash": "0x3268ee4c08ee9c2b38355e59c83d41cd947fc1d6ebba08feca2e06fcc28fd42e",
+        "log_index": 139,
+        "zero_for_one": false,
+        "amount_in": 29880512783469,
+        "amount0": -70855,
+        "amount1": 29880512783469
+      },
+      "route_evaluations": [
+        {
+          "route_id": 0,
+          "amount_anchor": 70855,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 3,
+          "amount_anchor": 29880512783469,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 4,
+          "amount_anchor": 70855,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 7,
+          "amount_anchor": 29880512783469,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 8,
+          "amount_anchor": 70855,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 11,
+          "amount_anchor": 29880512783469,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 12,
+          "amount_anchor": 70855,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 15,
+          "amount_anchor": 29880512783469,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 16,
+          "amount_anchor": 70855,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 19,
+          "amount_anchor": 29880512783469,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 20,
+          "amount_anchor": 70855,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 23,
+          "amount_anchor": 29880512783469,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 24,
+          "amount_anchor": 70855,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 27,
+          "amount_anchor": 29880512783469,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 28,
+          "amount_anchor": 70855,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 31,
+          "amount_anchor": 29880512783469,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 32,
+          "amount_anchor": 70855,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 35,
+          "amount_anchor": 29880512783469,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 36,
+          "amount_anchor": 70855,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 39,
+          "amount_anchor": 29880512783469,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 40,
+          "amount_anchor": 70855,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 43,
+          "amount_anchor": 29880512783469,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 44,
+          "amount_anchor": 70855,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 47,
+          "amount_anchor": 29880512783469,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        }
+      ]
+    },
+    {
+      "proxy_transaction": {
+        "block_number": 26317432,
+        "transaction_index": 40,
+        "transaction_hash": "0x1e8e583085be7af2091f29d4de167cc316598ae749a4235d98c13463ddbf26bc",
+        "log_index": 573,
+        "zero_for_one": false,
+        "amount_in": 12881228709,
+        "amount0": -30,
+        "amount1": 12881228709
+      },
+      "route_evaluations": [
+        {
+          "route_id": 0,
+          "amount_anchor": 30,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 3,
+          "amount_anchor": 12881228709,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 4,
+          "amount_anchor": 30,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 7,
+          "amount_anchor": 12881228709,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 8,
+          "amount_anchor": 30,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 11,
+          "amount_anchor": 12881228709,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 12,
+          "amount_anchor": 30,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 15,
+          "amount_anchor": 12881228709,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 16,
+          "amount_anchor": 30,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 19,
+          "amount_anchor": 12881228709,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 20,
+          "amount_anchor": 30,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 23,
+          "amount_anchor": 12881228709,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 24,
+          "amount_anchor": 30,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 27,
+          "amount_anchor": 12881228709,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 28,
+          "amount_anchor": 30,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 31,
+          "amount_anchor": 12881228709,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 32,
+          "amount_anchor": 30,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 35,
+          "amount_anchor": 12881228709,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 36,
+          "amount_anchor": 30,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 39,
+          "amount_anchor": 12881228709,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 40,
+          "amount_anchor": 30,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 43,
+          "amount_anchor": 12881228709,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 44,
+          "amount_anchor": 30,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 47,
+          "amount_anchor": 12881228709,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        }
+      ]
+    },
+    {
+      "proxy_transaction": {
+        "block_number": 26296883,
+        "transaction_index": 60,
+        "transaction_hash": "0x007a582f58952ed99efbc72909f528e397207e14d8e2cf4c2483ca6de7564cc9",
+        "log_index": 120,
+        "zero_for_one": true,
+        "amount_in": 1980,
+        "amount0": 1980,
+        "amount1": -850786112989
+      },
+      "route_evaluations": [
+        {
+          "route_id": 1,
+          "amount_anchor": 850786112989,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 2,
+          "amount_anchor": 1980,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 5,
+          "amount_anchor": 850786112989,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 6,
+          "amount_anchor": 1980,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 9,
+          "amount_anchor": 850786112989,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 10,
+          "amount_anchor": 1980,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 13,
+          "amount_anchor": 850786112989,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 14,
+          "amount_anchor": 1980,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 17,
+          "amount_anchor": 850786112989,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 18,
+          "amount_anchor": 1980,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 21,
+          "amount_anchor": 850786112989,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 22,
+          "amount_anchor": 1980,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 25,
+          "amount_anchor": 850786112989,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 26,
+          "amount_anchor": 1980,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 29,
+          "amount_anchor": 850786112989,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 30,
+          "amount_anchor": 1980,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 33,
+          "amount_anchor": 850786112989,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 34,
+          "amount_anchor": 1980,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 37,
+          "amount_anchor": 850786112989,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 38,
+          "amount_anchor": 1980,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 41,
+          "amount_anchor": 850786112989,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 42,
+          "amount_anchor": 1980,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 45,
+          "amount_anchor": 850786112989,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 46,
+          "amount_anchor": 1980,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        }
+      ]
+    },
+    {
+      "proxy_transaction": {
+        "block_number": 26300877,
+        "transaction_index": 60,
+        "transaction_hash": "0x25440b682f0124608c427b34c78367a52efb19bb2e6e9297c6c2481c154b71c9",
+        "log_index": 782,
+        "zero_for_one": false,
+        "amount_in": 76746363756977726,
+        "amount0": -297680243,
+        "amount1": 76746363756977726
+      },
+      "route_evaluations": [
+        {
+          "route_id": 0,
+          "amount_anchor": 297680243,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 3,
+          "amount_anchor": 76746363756977726,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 4,
+          "amount_anchor": 297680243,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 7,
+          "amount_anchor": 76746363756977726,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 8,
+          "amount_anchor": 297680243,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 11,
+          "amount_anchor": 76746363756977726,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 12,
+          "amount_anchor": 297680243,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 15,
+          "amount_anchor": 76746363756977726,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 16,
+          "amount_anchor": 297680243,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 19,
+          "amount_anchor": 76746363756977726,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 20,
+          "amount_anchor": 297680243,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 23,
+          "amount_anchor": 76746363756977726,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 24,
+          "amount_anchor": 297680243,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 27,
+          "amount_anchor": 76746363756977726,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 28,
+          "amount_anchor": 297680243,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 31,
+          "amount_anchor": 76746363756977726,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 32,
+          "amount_anchor": 297680243,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 35,
+          "amount_anchor": 76746363756977726,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 36,
+          "amount_anchor": 297680243,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 39,
+          "amount_anchor": 76746363756977726,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 40,
+          "amount_anchor": 297680243,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 43,
+          "amount_anchor": 76746363756977726,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 44,
+          "amount_anchor": 297680243,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 47,
+          "amount_anchor": 76746363756977726,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        }
+      ]
+    },
+    {
+      "proxy_transaction": {
+        "block_number": 26309653,
+        "transaction_index": 64,
+        "transaction_hash": "0xfff0420ae42df12877adb0de15c54b75f6c122e58a9a589be91d6ea27a08fabe",
+        "log_index": 308,
+        "zero_for_one": true,
+        "amount_in": 27588,
+        "amount0": 27588,
+        "amount1": -12076378707416
+      },
+      "route_evaluations": [
+        {
+          "route_id": 1,
+          "amount_anchor": 12076378707416,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 2,
+          "amount_anchor": 27588,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 5,
+          "amount_anchor": 12076378707416,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 6,
+          "amount_anchor": 27588,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 9,
+          "amount_anchor": 12076378707416,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 10,
+          "amount_anchor": 27588,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 13,
+          "amount_anchor": 12076378707416,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 14,
+          "amount_anchor": 27588,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 17,
+          "amount_anchor": 12076378707416,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 18,
+          "amount_anchor": 27588,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 21,
+          "amount_anchor": 12076378707416,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 22,
+          "amount_anchor": 27588,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 25,
+          "amount_anchor": 12076378707416,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 26,
+          "amount_anchor": 27588,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 29,
+          "amount_anchor": 12076378707416,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 30,
+          "amount_anchor": 27588,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 33,
+          "amount_anchor": 12076378707416,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 34,
+          "amount_anchor": 27588,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 37,
+          "amount_anchor": 12076378707416,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 38,
+          "amount_anchor": 27588,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 41,
+          "amount_anchor": 12076378707416,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 42,
+          "amount_anchor": 27588,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 45,
+          "amount_anchor": 12076378707416,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 46,
+          "amount_anchor": 27588,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        }
+      ]
+    },
+    {
+      "proxy_transaction": {
+        "block_number": 26299393,
+        "transaction_index": 72,
+        "transaction_hash": "0x2828c7845da65c836790729891b9413f7976240ffb7ea3a67ed7e622ec7de60f",
+        "log_index": 221,
+        "zero_for_one": false,
+        "amount_in": 3633516294886,
+        "amount0": -8552,
+        "amount1": 3633516294886
+      },
+      "route_evaluations": [
+        {
+          "route_id": 0,
+          "amount_anchor": 8552,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 3,
+          "amount_anchor": 3633516294886,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 4,
+          "amount_anchor": 8552,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 7,
+          "amount_anchor": 3633516294886,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 8,
+          "amount_anchor": 8552,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 11,
+          "amount_anchor": 3633516294886,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 12,
+          "amount_anchor": 8552,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 15,
+          "amount_anchor": 3633516294886,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 16,
+          "amount_anchor": 8552,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 19,
+          "amount_anchor": 3633516294886,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 20,
+          "amount_anchor": 8552,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 23,
+          "amount_anchor": 3633516294886,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 24,
+          "amount_anchor": 8552,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 27,
+          "amount_anchor": 3633516294886,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 28,
+          "amount_anchor": 8552,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 31,
+          "amount_anchor": 3633516294886,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 32,
+          "amount_anchor": 8552,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 35,
+          "amount_anchor": 3633516294886,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 36,
+          "amount_anchor": 8552,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 39,
+          "amount_anchor": 3633516294886,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 40,
+          "amount_anchor": 8552,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 43,
+          "amount_anchor": 3633516294886,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 44,
+          "amount_anchor": 8552,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 47,
+          "amount_anchor": 3633516294886,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        }
+      ]
+    },
+    {
+      "proxy_transaction": {
+        "block_number": 26300878,
+        "transaction_index": 82,
+        "transaction_hash": "0xb5389a80ee1fba3ede29d2d8204ead3fa9602c22c7598b3f598b0dd0b3334557",
+        "log_index": 736,
+        "zero_for_one": true,
+        "amount_in": 296709400,
+        "amount0": 296709400,
+        "amount1": -77047393683791840
+      },
+      "route_evaluations": [
+        {
+          "route_id": 1,
+          "amount_anchor": 77047393683791840,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 2,
+          "amount_anchor": 296709400,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 5,
+          "amount_anchor": 77047393683791840,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 6,
+          "amount_anchor": 296709400,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 9,
+          "amount_anchor": 77047393683791840,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 10,
+          "amount_anchor": 296709400,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 13,
+          "amount_anchor": 77047393683791840,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 14,
+          "amount_anchor": 296709400,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 17,
+          "amount_anchor": 77047393683791840,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 18,
+          "amount_anchor": 296709400,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 21,
+          "amount_anchor": 77047393683791840,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 22,
+          "amount_anchor": 296709400,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 25,
+          "amount_anchor": 77047393683791840,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 26,
+          "amount_anchor": 296709400,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 29,
+          "amount_anchor": 77047393683791840,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 30,
+          "amount_anchor": 296709400,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 33,
+          "amount_anchor": 77047393683791840,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 34,
+          "amount_anchor": 296709400,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 37,
+          "amount_anchor": 77047393683791840,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 38,
+          "amount_anchor": 296709400,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 41,
+          "amount_anchor": 77047393683791840,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 42,
+          "amount_anchor": 296709400,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 45,
+          "amount_anchor": 77047393683791840,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 46,
+          "amount_anchor": 296709400,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        }
+      ]
+    },
+    {
+      "proxy_transaction": {
+        "block_number": 26318499,
+        "transaction_index": 102,
+        "transaction_hash": "0xe28e6d40d1b61d75f7320b4be368b50aeed862ca56e2682c9727347b6711e001",
+        "log_index": 352,
+        "zero_for_one": false,
+        "amount_in": 873875105475,
+        "amount0": -1977,
+        "amount1": 873875105475
+      },
+      "route_evaluations": [
+        {
+          "route_id": 0,
+          "amount_anchor": 1977,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 3,
+          "amount_anchor": 873875105475,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 4,
+          "amount_anchor": 1977,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 7,
+          "amount_anchor": 873875105475,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 8,
+          "amount_anchor": 1977,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 11,
+          "amount_anchor": 873875105475,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 12,
+          "amount_anchor": 1977,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 15,
+          "amount_anchor": 873875105475,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 16,
+          "amount_anchor": 1977,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 19,
+          "amount_anchor": 873875105475,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 20,
+          "amount_anchor": 1977,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 23,
+          "amount_anchor": 873875105475,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 24,
+          "amount_anchor": 1977,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 27,
+          "amount_anchor": 873875105475,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 28,
+          "amount_anchor": 1977,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 31,
+          "amount_anchor": 873875105475,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 32,
+          "amount_anchor": 1977,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 35,
+          "amount_anchor": 873875105475,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 36,
+          "amount_anchor": 1977,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 39,
+          "amount_anchor": 873875105475,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 40,
+          "amount_anchor": 1977,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 43,
+          "amount_anchor": 873875105475,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 44,
+          "amount_anchor": 1977,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 47,
+          "amount_anchor": 873875105475,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        }
+      ]
+    },
+    {
+      "proxy_transaction": {
+        "block_number": 26292417,
+        "transaction_index": 109,
+        "transaction_hash": "0x310794fe84ddadf0b5f62b84d5fac2291b73581b832bd03a06155c1636a6ff75",
+        "log_index": 348,
+        "zero_for_one": true,
+        "amount_in": 5827,
+        "amount0": 5827,
+        "amount1": -2491235354093
+      },
+      "route_evaluations": [
+        {
+          "route_id": 1,
+          "amount_anchor": 2491235354093,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 2,
+          "amount_anchor": 5827,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 5,
+          "amount_anchor": 2491235354093,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 6,
+          "amount_anchor": 5827,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 9,
+          "amount_anchor": 2491235354093,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 10,
+          "amount_anchor": 5827,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 13,
+          "amount_anchor": 2491235354093,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 14,
+          "amount_anchor": 5827,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 17,
+          "amount_anchor": 2491235354093,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 18,
+          "amount_anchor": 5827,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 21,
+          "amount_anchor": 2491235354093,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 22,
+          "amount_anchor": 5827,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 25,
+          "amount_anchor": 2491235354093,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 26,
+          "amount_anchor": 5827,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 29,
+          "amount_anchor": 2491235354093,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 30,
+          "amount_anchor": 5827,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 33,
+          "amount_anchor": 2491235354093,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 34,
+          "amount_anchor": 5827,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 37,
+          "amount_anchor": 2491235354093,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 38,
+          "amount_anchor": 5827,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 41,
+          "amount_anchor": 2491235354093,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 42,
+          "amount_anchor": 5827,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 45,
+          "amount_anchor": 2491235354093,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 46,
+          "amount_anchor": 5827,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        }
+      ]
+    },
+    {
+      "proxy_transaction": {
+        "block_number": 26303740,
+        "transaction_index": 147,
+        "transaction_hash": "0x37ed37c879809af5f97080d911ae681bcec75a7c668f40eaa0fd08aa74080728",
+        "log_index": 531,
+        "zero_for_one": false,
+        "amount_in": 8106909036181,
+        "amount0": -17675,
+        "amount1": 8106909036181
+      },
+      "route_evaluations": [
+        {
+          "route_id": 0,
+          "amount_anchor": 17675,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 3,
+          "amount_anchor": 8106909036181,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 4,
+          "amount_anchor": 17675,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 7,
+          "amount_anchor": 8106909036181,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 8,
+          "amount_anchor": 17675,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 11,
+          "amount_anchor": 8106909036181,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 12,
+          "amount_anchor": 17675,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 15,
+          "amount_anchor": 8106909036181,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 16,
+          "amount_anchor": 17675,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 19,
+          "amount_anchor": 8106909036181,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 20,
+          "amount_anchor": 17675,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 23,
+          "amount_anchor": 8106909036181,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 24,
+          "amount_anchor": 17675,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 27,
+          "amount_anchor": 8106909036181,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 28,
+          "amount_anchor": 17675,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 31,
+          "amount_anchor": 8106909036181,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 32,
+          "amount_anchor": 17675,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 35,
+          "amount_anchor": 8106909036181,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 36,
+          "amount_anchor": 17675,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 39,
+          "amount_anchor": 8106909036181,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 40,
+          "amount_anchor": 17675,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 43,
+          "amount_anchor": 8106909036181,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 44,
+          "amount_anchor": 17675,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 47,
+          "amount_anchor": 8106909036181,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        }
+      ]
+    },
+    {
+      "proxy_transaction": {
+        "block_number": 26307839,
+        "transaction_index": 190,
+        "transaction_hash": "0x530bf074bbed43342f794b90cfb536dfd4fc89689b0bec927389e946ccb22677",
+        "log_index": 885,
+        "zero_for_one": false,
+        "amount_in": 20000000000000,
+        "amount0": -45472,
+        "amount1": 20000000000000
+      },
+      "route_evaluations": [
+        {
+          "route_id": 0,
+          "amount_anchor": 45472,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 3,
+          "amount_anchor": 20000000000000,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 4,
+          "amount_anchor": 45472,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 7,
+          "amount_anchor": 20000000000000,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 8,
+          "amount_anchor": 45472,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 11,
+          "amount_anchor": 20000000000000,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 12,
+          "amount_anchor": 45472,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 15,
+          "amount_anchor": 20000000000000,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 16,
+          "amount_anchor": 45472,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 19,
+          "amount_anchor": 20000000000000,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 20,
+          "amount_anchor": 45472,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 23,
+          "amount_anchor": 20000000000000,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 24,
+          "amount_anchor": 45472,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 27,
+          "amount_anchor": 20000000000000,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 28,
+          "amount_anchor": 45472,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 31,
+          "amount_anchor": 20000000000000,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 32,
+          "amount_anchor": 45472,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 35,
+          "amount_anchor": 20000000000000,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 36,
+          "amount_anchor": 45472,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 39,
+          "amount_anchor": 20000000000000,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 40,
+          "amount_anchor": 45472,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 43,
+          "amount_anchor": 20000000000000,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 44,
+          "amount_anchor": 45472,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        },
+        {
+          "route_id": 47,
+          "amount_anchor": 20000000000000,
+          "grid_ppm": [
+            10,
+            50,
+            100,
+            500,
+            1000
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -12,3 +12,4 @@ pub mod inspect_proxy_pool;
 pub mod list_proxy_transactions;
 pub mod quote_two_pool_cycle;
 pub mod select_routes;
+pub mod show_backtest;
