@@ -13,7 +13,9 @@ pub async fn run(args: FindReferencePoolsArgs) -> Result<()> {
         api_key: args.api_key.clone(),
         rpc_url: args.rpc_url.clone(),
         state_view: args.state_view,
-        analysis_block: args.analysis_block,
+        analysis_block: args.analysis_block.unwrap_or(args.to_block),
+        from_block: args.from_block,
+        to_block: args.to_block,
         token_a: args.token_a,
         token_b: args.token_b,
         proxy_pool_id: None,
@@ -27,8 +29,11 @@ pub async fn run(args: FindReferencePoolsArgs) -> Result<()> {
         api_key: args.api_key,
         rpc_url: args.rpc_url,
         state_view: args.state_view,
-        analysis_block: args.analysis_block,
+        analysis_block: args.analysis_block.unwrap_or(args.to_block),
+        from_block: args.from_block,
+        to_block: args.to_block,
         proxy_pool,
+        intermediate_tokens: Vec::new(),
         max_reference_pools: MAX_REFERENCE_POOL_CANDIDATES,
     })
     .await?;
@@ -45,7 +50,7 @@ pub async fn run(args: FindReferencePoolsArgs) -> Result<()> {
 
         println!(
             "rank={} pool_id={} fee={} tick_spacing={} sqrt_price_x96={} tick={} active_liquidity={}
-            tvl_usd={} tx_count={}",
+            tvl_usd={} tx_count={} volume_usd={}",
             rank + 1,
             pool.pool_id,
             pool.fee,
@@ -55,6 +60,7 @@ pub async fn run(args: FindReferencePoolsArgs) -> Result<()> {
             state.active_liquidity,
             pool.total_value_locked_usd,
             pool.tx_count,
+            pool.volume_usd,
         );
     }
 

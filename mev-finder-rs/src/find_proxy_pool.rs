@@ -2,12 +2,13 @@
 // Модуль поиска активного пула по заданной паре токенов, который станет нашим прокси пулом (будем добывать из него транзакции)
 // ==============================
 
-use alloy::primitives::{Address, B256};
-use anyhow::{Context, Result, bail};
+use alloy::primitives::{Address, B256, utils::format_units};
+use anyhow::{Result, bail};
 use serde::{Deserialize, Serialize};
 
 use crate::{
     cache,
+    constants::USD_VOLUME_DECIMALS,
     gateways::{
         state_view::{PoolState, load_pool_state},
         subgraph::SubgraphClient,
@@ -15,7 +16,7 @@ use crate::{
     pools::{
         discovery::{FindPoolsForTokensRequest, find_pools_for_tokens},
         key::pool_id_from_key,
-        queries::FIND_POOLS_FOR_TOKENS_BY_LIQUIDITY_DESC,
+        queries::FIND_PROXY_POOL_CANDIDATES,
     },
 };
 
@@ -35,6 +36,8 @@ pub struct FindProxyPoolRequest {
     pub rpc_url: String,
     pub state_view: Address,
     pub analysis_block: u64,
+    pub from_block: u64,
+    pub to_block: u64,
     pub token_a: Address,
     pub token_b: Address,
     /// Если задан, не выбираем максимум: используем этот proxy PoolId.
@@ -47,6 +50,7 @@ pub struct FoundProxyPool {
     pub pool: ProxyPool,
     pub state: PoolState,
     pub discovered_count: usize,
+    pub volume_usd: String,
     #[serde(skip)]
     pub cache_hit: bool,
 }
@@ -61,12 +65,14 @@ pub async fn find_proxy_pool(request: FindProxyPoolRequest) -> Result<FoundProxy
     let cache_request = (
         request.state_view,
         request.analysis_block,
+        request.from_block,
+        request.to_block,
         currency0,
         currency1,
         request.proxy_pool_id,
         request.max_candidates,
     );
-    let cached = cache::load_or_compute("proxy-pools-v2", &cache_request, || {
+    let cached = cache::load_or_compute("proxy-pools-by-volume-v1", &cache_request, || {
         find_proxy_pool_uncached(request, currency0, currency1)
     })
     .await?;
@@ -84,24 +90,23 @@ async fn find_proxy_pool_uncached(
     let client = SubgraphClient::new(request.subgraph_url, request.api_key);
     let candidates = find_pools_for_tokens(FindPoolsForTokensRequest {
         client: &client,
-        query: FIND_POOLS_FOR_TOKENS_BY_LIQUIDITY_DESC,
+        query: FIND_PROXY_POOL_CANDIDATES,
         currency0,
         currency1,
         hooks: Some(Address::ZERO),
-        limit: request.max_candidates,
+        from_block: request.from_block,
+        to_block: request.to_block,
     })
     .await?;
 
     let discovered_count = candidates.len();
 
-    let mut selected: Option<FoundProxyPool> = None;
+    // Кандидаты уже отсортированы по торговому объёму за период.
+    let candidates = candidates.into_iter().filter(|candidate| {
+        request.proxy_pool_id.is_none_or(|id| candidate.pool_id == id)
+    }).take(request.max_candidates);
     for candidate in candidates {
-        if let Some(proxy_pool_id) = request.proxy_pool_id {
-            if candidate.pool_id != proxy_pool_id {
-                continue;
-            }
-        }
-
+        // проверяем, что посчитнный pool_id вручную совпадает с тем, который нам вернулся. 
         let computed_pool_id = pool_id_from_key(
             candidate.currency0,
             candidate.currency1,
@@ -114,6 +119,7 @@ async fn find_proxy_pool_uncached(
             bail!("subgraph PoolId does not match computed PoolKey hash");
         }
 
+        // загружаем стейт пула: его текущую цену, тик и активную ликвидность 
         let state = load_pool_state(
             &request.rpc_url,
             request.state_view,
@@ -126,8 +132,7 @@ async fn find_proxy_pool_uncached(
             continue;
         }
 
-        let active_liquidity = state.active_liquidity;
-        let result = FoundProxyPool {
+        return Ok(FoundProxyPool {
             pool: ProxyPool {
                 pool_id: candidate.pool_id,
                 currency0: candidate.currency0,
@@ -138,21 +143,10 @@ async fn find_proxy_pool_uncached(
             },
             state,
             discovered_count,
+            volume_usd: format_units(candidate.volume_usd, USD_VOLUME_DECIMALS)?,
             cache_hit: false,
-        };
-
-        if request.proxy_pool_id.is_some() {
-            return Ok(result);
-        }
-
-        if selected.as_ref().is_none_or(|current| {
-            active_liquidity > current.state.active_liquidity
-                || (active_liquidity == current.state.active_liquidity
-                    && result.pool.pool_id < current.pool.pool_id)
-        }) {
-            selected = Some(result);
-        }
+        });
     }
 
-    selected.context("no proxy pool has active liquidity at analysis_block")
+    Err(anyhow::anyhow!("no proxy pool has positive period volume and active liquidity at analysis_block"))
 }

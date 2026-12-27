@@ -43,6 +43,20 @@ pub enum Command {
     ExecutePlan(ExecutePlanArgs),
     SelectRoutes(SelectRoutesArgs),
     Backtest(BacktestArgs),
+    ShowBacktest(ShowBacktestArgs),
+}
+
+#[derive(Args)]
+pub struct ShowBacktestArgs {
+    #[arg(long)]
+    pub backtest_dir: std::path::PathBuf,
+}
+
+#[derive(Clone, Copy, clap::ValueEnum, serde::Serialize)]
+#[serde(rename_all = "kebab-case")]
+pub enum AmountMode {
+    Fixed,
+    Proportional,
 }
 
 #[derive(Args, serde::Serialize)]
@@ -55,18 +69,25 @@ pub struct BacktestArgs {
     pub max_transactions: usize,
     #[arg(long, default_value_t = 1)]
     pub route_limit: usize,
+    /// Use the saved amount or scale it by the current user swap.
+    #[arg(long, value_enum, default_value = "fixed")]
+    pub amount_mode: AmountMode,
     #[arg(long, default_value_t = 500_000)]
     pub attempt_gas: u64,
     /// Сколько ликвидности добавляем в таргет пул при деплое. По умолчанию - вся ликвидность прокси пула на блоке analysis_block. 
     #[arg(long)]
     pub liquidity: Option<u128>,
-    #[arg(long, allow_hyphen_values = true)]
-    pub tick_lower: Option<i32>,
+    // Пример: --tick-lower -2000 => распарсится в Some(-2000) 
+    #[arg(long, allow_hyphen_values = true)] // принимаем значения, начинающиеся с дефиса (отрицательные числа) 
+    pub tick_lower: Option<i32>, // параметр принимает целое число или отсутствует 
     #[arg(long, allow_hyphen_values = true)]
     pub tick_upper: Option<i32>,
     #[arg(long, default_value_t = 0)]
     // комиссия таргет пула 
     pub target_fee: u32,
+    /// Charge zero LP fee for the internalization route's swap in the target pool.
+    #[arg(long)]
+    pub zero_internalization_fee: bool,
     #[arg(long, default_value_t = 300)] 
     // комиссия бейзлайн пула (с которым будем сравнивать, по умолчанию - 0)  
     pub baseline_fee: u32,
@@ -171,7 +192,13 @@ pub struct FindProxyPoolArgs {
     pub state_view: Address,
 
     #[arg(long)]
-    pub analysis_block: u64,
+    pub analysis_block: Option<u64>,
+
+    #[arg(long)]
+    pub from_block: u64,
+
+    #[arg(long)]
+    pub to_block: u64,
 
     #[arg(long)]
     pub token_a: Address,
@@ -234,7 +261,13 @@ pub struct FindReferencePoolsArgs {
     pub state_view: Address,
 
     #[arg(long)]
-    pub analysis_block: u64,
+    pub analysis_block: Option<u64>,
+
+    #[arg(long)]
+    pub from_block: u64,
+
+    #[arg(long)]
+    pub to_block: u64,
 }
 
 #[derive(Args)]
@@ -285,6 +318,14 @@ pub struct BuildPlanArgs {
     /// Не выбирать автоматически: использовать этот hookless proxy-пул.
     #[arg(long)]
     pub proxy_pool_id: Option<B256>,
+
+    /// Allowed middle tokens for three-pool routes, as a comma-separated list.
+    #[arg(long, value_delimiter = ',')]
+    pub intermediate_tokens: Vec<Address>,
+
+    /// Maximum reference candidates to fetch for each token pair.
+    #[arg(long, default_value_t = crate::constants::MAX_REFERENCE_POOL_CANDIDATES)]
+    pub max_reference_pools_per_pair: usize,
 
     #[arg(long, env = "V4_POOL_MANAGER")]
     pub pool_manager: Address,

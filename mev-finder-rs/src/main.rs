@@ -7,6 +7,7 @@
 // подключение = означает, что становятся доступны все структуры / функции внутри модуля
 mod build_plan;
 mod backtest;
+mod backtest_report;
 mod cache;
 mod chains;
 mod cli; // подключить src/cli.rs
@@ -49,5 +50,6 @@ async fn main() -> Result<()> {
         Command::ExecutePlan(args) => commands::execute_plan::run(args).await,
         Command::SelectRoutes(args) => commands::select_routes::run(args),
         Command::Backtest(args) => commands::backtest::run(args).await,
+        Command::ShowBacktest(args) => commands::show_backtest::run(args),
     }
 }

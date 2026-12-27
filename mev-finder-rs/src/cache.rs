@@ -22,16 +22,27 @@ pub struct CacheResult<Value> {
     pub cache_hit: bool,
 }
 
-pub async fn load_or_compute<Request, Value, Compute, ComputeFuture>(
+// достает данные из кеша либо вычисляет результат функции и записывает в кеш 
+pub async fn load_or_compute<Request, Value, Compute, ComputeFuture>( // все эти типы могут выводиться компилятором автоматически 
     component: &str,
     request: &Request,
-    compute: Compute,
+    compute: Compute, // замыкание для вычисления 
 ) -> Result<CacheResult<Value>>
 where
-    Request: Serialize,
-    Value: Serialize + DeserializeOwned,
-    Compute: FnOnce() -> ComputeFuture,
-    ComputeFuture: Future<Output = Result<Value>>,
+    // тут подсказки для компилятора: ограничения на типы 
+    // частично с помощью них компилятор автоматически и выводит эти типы при вызове 
+    Request: Serialize, // запрос - любая структура, которую можно сериализовать в JSON (чтобы получить уникальный ключ запроса) 
+    Value: Serialize + DeserializeOwned, // ответ кеша должен поддерживать запись в JSON 
+                                          // При compute: мы сохраняем результат в JSON
+                                         // При чтении: десериализуем уже сохраненный результат из JSON 
+                                         // Owned значит, что тип Value владеет данными (что это условно не ссылка на данные из JSON)
+    Compute: FnOnce() -> ComputeFuture, // переданный compute можно вычислить только один раз, без аргументов, и он вернет тип ComputeFuture 
+    ComputeFuture: Future<Output = Result<Value>>, // результат ComputeFuture можно дождаться через await 
+           
+    // пример: compute = || load_proxy_transactions_uncached(request) 
+    // Компилятор выводит Compute = само это замыкание 
+    // ComputeFuture = тип Future, который возвращает вызов load_proxy_transactions_uncached()
+    // Value = LoadedProxyTransactions, потому что асинхонная функция load_proxy_transactions_uncached() возвращает Result<LoadedProxyTransactions>
 {
     let path = path_for_request(component, request)?;
 

@@ -1,6 +1,6 @@
 // ==============================
 // Возвращает вектор найденных маршрутов
-// Сейчас ищет только пути из двух пулов (наш таргет пул и один референс пул).
+// Ищет циклы с одним прокси-пулом и одним или двумя референс-пулами.
 // Для каждого пути возвращается 4 маршрута: 2 направления (прямое и обратное) x входной токен (token0 / token1)
 // ==============================
 
@@ -103,6 +103,55 @@ pub fn find_two_pool_routes(proxy: &ProxyPool, references: &[ReferencePool]) -> 
     }
 
     Ok(routes)
+}
+
+pub fn find_three_pool_routes(
+    proxy: &ProxyPool,
+    references: &[ReferencePool],
+    intermediate_tokens: &[Address],
+) -> Vec<Route> {
+    let a = proxy.currency0;
+    let b = proxy.currency1;
+    let proxy_hop = RouteHop::from(proxy);
+    let mut routes = Vec::new();
+
+    for &middle in intermediate_tokens {
+        let from_a = references.iter().filter(|pool| connects(pool, a, middle));
+        let from_b = references.iter().filter(|pool| connects(pool, b, middle));
+        for a_pool in from_a {
+            for b_pool in from_b.clone() {
+                let at = RouteHop::from(a_pool);
+                let bt = RouteHop::from(b_pool);
+                routes.extend([
+                    Route {
+                        kind: RouteKind::Direct,
+                        start_currency: a,
+                        hops: vec![proxy_hop.clone(), bt.clone(), at.clone()],
+                    },
+                    Route {
+                        kind: RouteKind::Direct,
+                        start_currency: b,
+                        hops: vec![proxy_hop.clone(), at.clone(), bt.clone()],
+                    },
+                    Route {
+                        kind: RouteKind::Reverse,
+                        start_currency: a,
+                        hops: vec![at.clone(), bt.clone(), proxy_hop.clone()],
+                    },
+                    Route {
+                        kind: RouteKind::Reverse,
+                        start_currency: b,
+                        hops: vec![bt, at, proxy_hop.clone()],
+                    },
+                ]);
+            }
+        }
+    }
+    routes
+}
+
+fn connects(pool: &ReferencePool, a: Address, b: Address) -> bool {
+    pool.currency0 == a.min(b) && pool.currency1 == a.max(b)
 }
 
 pub fn quote_exact_params(route: &Route, amount_in: u128) -> Result<QuoteExactParams> {
