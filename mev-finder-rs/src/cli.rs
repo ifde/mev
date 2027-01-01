@@ -65,6 +65,9 @@ pub enum AmountMode {
 pub struct BacktestArgs {
     #[arg(long)]
     pub run_dir: std::path::PathBuf,
+    /// First backtest block (defaults to the block after calibration).
+    #[arg(long)]
+    pub start_block: Option<u64>,
     #[arg(long)]
     pub end_block: u64,
     #[arg(long, default_value_t = usize::MAX)]
@@ -76,7 +79,7 @@ pub struct BacktestArgs {
     pub amount_mode: AmountMode,
     #[arg(long, default_value_t = 500_000)]
     pub attempt_gas: u64,
-    /// Сколько ликвидности добавляем в таргет пул при деплое. По умолчанию - вся ликвидность прокси пула на блоке analysis_block. 
+    /// Сколько ликвидности добавляем в таргет пул при деплое. По умолчанию — активная ликвидность прокси пула на start_block - 1.
     #[arg(long)]
     pub liquidity: Option<u128>,
     // Пример: --tick-lower -2000 => распарсится в Some(-2000) 

@@ -104,7 +104,7 @@ pub async fn show_backtest(dir: &Path, rpc_url: Option<&str>) -> Result<()> {
         rpc_url,
     ).await;
     let backtest_window = block_window(
-        Some(analysis_block + 1),
+        Some(parameters["start_block"].as_u64().unwrap_or(analysis_block + 1)),
         parameters["end_block"].as_u64().context("missing end_block")?,
         rpc_url,
     ).await;

@@ -22,12 +22,12 @@ use crate::{
     cli::{AmountMode, BacktestArgs},
     constants::SELECTED_ROUTE_LIMIT,
     find_proxy_transactions::{LoadProxyTransactionsRequest, load_proxy_transactions},
-    gateways::state_view::load_pool_state,
+    gateways::state_view::load_pool_price,
     select_routes::SelectedRoutes,
     v4::PoolKey,
 };
 
-pub async fn run(args: BacktestArgs) -> Result<()> {
+pub async fn run(mut args: BacktestArgs) -> Result<()> {
     let plan_bytes = fs::read(args.run_dir.join("plan.json"))?;
     let plan: EvaluationPlan = serde_json::from_slice(&plan_bytes)?;
     let selected: SelectedRoutes =
@@ -36,10 +36,12 @@ pub async fn run(args: BacktestArgs) -> Result<()> {
         selected.source_plan_hash == keccak256(&plan_bytes),
         "selected routes belong to another plan"
     );
-    ensure!(
-        plan.chain_id == 1 && args.end_block > plan.analysis_block,
-        "end_block must follow mainnet analysis_block"
-    );
+    ensure!(plan.chain_id == 1, "expected Ethereum Mainnet plan");
+    let start_block = args.start_block.unwrap_or(plan.analysis_block + 1);
+    ensure!(start_block > plan.analysis_block, "start_block must follow calibration analysis_block");
+    ensure!(start_block <= args.end_block, "start_block must not be greater than end_block");
+    let initial_block = start_block - 1;
+    args.start_block = Some(start_block);
     ensure!(
         (1..=selected.selected_routes.len().min(5)).contains(&args.route_limit),
         "route_limit must be 1..=number of selected routes (max 5)"
@@ -78,7 +80,7 @@ pub async fn run(args: BacktestArgs) -> Result<()> {
         expected_chain_id: plan.chain_id,
         pool_manager: manager,
         proxy_pool: p,
-        from_block: plan.analysis_block + 1,
+        from_block: start_block,
         to_block: args.end_block,
         max_transactions: args.max_transactions,
     })
@@ -86,7 +88,7 @@ pub async fn run(args: BacktestArgs) -> Result<()> {
     .transactions;
     ensure!(
         !observations.is_empty(),
-        "no eligible proxy swaps after analysis_block in this range"
+        "no eligible proxy swaps in the backtest block range"
     );
     // оставляем только нужные данные для каждой транзакции 
     let samples: Vec<_> = observations
@@ -139,13 +141,13 @@ pub async fn run(args: BacktestArgs) -> Result<()> {
     let close = cache::load_or_compute( // получить цену прокси пула на конец --end_block. По ней бектест оценивает стоимость позиции в USDC 
         "backtest-closing-price-v1",
         &(plan.chain_id, state_view, p.pool_id, args.end_block),
-        || load_pool_state(&args.rpc_url, state_view, p.pool_id, args.end_block),
+        || load_pool_price(&args.rpc_url, state_view, p.pool_id, args.end_block),
     )
     .await?
     .value;
     let input = (
         manager,
-        plan.analysis_block,
+        initial_block, // Foundry создаёт target и LP-позицию на начало окна бэктеста.
         proxy_key, 
         // I24 и U24 - это типы от Alloy 
         I24::try_from(lower)?, // try_from возвращает ошибку, если число не помещается.
@@ -162,7 +164,7 @@ pub async fn run(args: BacktestArgs) -> Result<()> {
     )
         .abi_encode_params(); 
     // в файл config.json пишем аргументы нашего бектеста. 
-    let config = json!({"parameters": &args, "analysis_block": plan.analysis_block, "source_plan_hash": selected.source_plan_hash,
+    let config = json!({"parameters": &args, "analysis_block": plan.analysis_block, "initial_block": initial_block, "source_plan_hash": selected.source_plan_hash,
         "selected_route_limit": SELECTED_ROUTE_LIMIT, "selected_route_count": selected.selected_routes.len(),
         "selected_routes": &selected.selected_routes[..args.route_limit], "observations": observations}); // observations это прокси транзакции 
     let source = args.run_dir.canonicalize()?;
