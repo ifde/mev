@@ -23,7 +23,7 @@ use crate::{
 #[derive(Deserialize)]
 struct TransactionResult {
     proxy_transaction: ProxyTransaction,
-    #[serde(default)] // У пропущенных proxy-транзакций нет котировок.
+    #[serde(default)] // У пропущенных proxy-транзакций нет котировок, в таком случае это пустой массив 
     evaluations: Vec<RouteEvaluationResult>,
 }
 
@@ -79,7 +79,10 @@ pub fn select_routes(run_dir: &Path) -> Result<SelectedRoutes> {
     for entry in fs::read_dir(&results_dir)
         .with_context(|| format!("failed to read results directory {}", results_dir.display()))?
     {
-        let path = entry?.path();
+        let path = entry?.path(); 
+        // file_name() возвращает  Option<&OsStr> 
+        // and_then() вызывает замыкание, если имя существует, то есть равно Some() 
+        // to_str() преобразует имя в Option<&str> (потому что имя файла может содержать байты, которые не являются UTF-8)
         if path.file_name().and_then(|name| name.to_str()) == Some("_summary.json")
             || path.extension().and_then(|extension| extension.to_str()) != Some("json")
         {
@@ -111,7 +114,8 @@ pub fn select_routes(run_dir: &Path) -> Result<SelectedRoutes> {
                 _ => continue,
             };
             let gross_profit_value = gross_profit
-                .parse::<I256>()
+                .parse::<I256>() // возвращает Result<I256, ParseSignedError>
+                // .with_context() превращает в anyhow::Result<I256> 
                 .with_context(|| format!("invalid gross_profit in {}", path.display()))?;
             if gross_profit_value <= I256::ZERO {
                 continue;

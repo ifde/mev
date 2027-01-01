@@ -2792,6 +2792,7 @@ version = "0.1.0"
 dependencies = [
  "alloy",
  "anyhow",
+ "chrono",
  "clap",
  "dotenv",
  "reqwest 0.12.28",

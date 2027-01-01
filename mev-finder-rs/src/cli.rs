@@ -50,6 +50,8 @@ pub enum Command {
 pub struct ShowBacktestArgs {
     #[arg(long)]
     pub backtest_dir: std::path::PathBuf,
+    #[arg(long, env = "MAINNET_RPC_URL", hide_env_values = true)]
+    pub rpc_url: Option<String>,
 }
 
 #[derive(Clone, Copy, clap::ValueEnum, serde::Serialize)]
@@ -309,10 +311,11 @@ pub struct BuildPlanArgs {
     #[arg(long, env = "V4_STATE_VIEW_ETH_MAINNET")]
     pub state_view: Address,
 
-    #[arg(long)]
+    // парсим человекочитаемые значения токенов (например, USDT) в адреса 
+    #[arg(long, value_parser = crate::chains::ethereum_mainnet::parse_token_address)]
     pub token_a: Address,
 
-    #[arg(long)]
+    #[arg(long, value_parser = crate::chains::ethereum_mainnet::parse_token_address)]
     pub token_b: Address,
 
     /// Не выбирать автоматически: использовать этот hookless proxy-пул.
@@ -320,7 +323,7 @@ pub struct BuildPlanArgs {
     pub proxy_pool_id: Option<B256>,
 
     /// Allowed middle tokens for three-pool routes, as a comma-separated list.
-    #[arg(long, value_delimiter = ',')]
+    #[arg(long, value_delimiter = ',', value_parser = crate::chains::ethereum_mainnet::parse_token_address)]
     pub intermediate_tokens: Vec<Address>,
 
     /// Maximum reference candidates to fetch for each token pair.

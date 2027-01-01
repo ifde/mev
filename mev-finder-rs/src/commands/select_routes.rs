@@ -10,3 +10,4 @@ pub fn run(args: SelectRoutesArgs) -> Result<()> {
     println!("output={}", args.run_dir.join("selected-routes.json").display());
     Ok(())
 }
+

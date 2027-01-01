@@ -50,6 +50,6 @@ async fn main() -> Result<()> {
         Command::ExecutePlan(args) => commands::execute_plan::run(args).await,
         Command::SelectRoutes(args) => commands::select_routes::run(args),
         Command::Backtest(args) => commands::backtest::run(args).await,
-        Command::ShowBacktest(args) => commands::show_backtest::run(args),
+        Command::ShowBacktest(args) => commands::show_backtest::run(args).await,
     }
 }
