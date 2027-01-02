@@ -10,7 +10,7 @@ use crate::{
     cache,
     constants::USD_VOLUME_DECIMALS,
     gateways::{
-        state_view::{PoolState, load_pool_state},
+        state_view::{PoolLiquidity, load_pool_liquidity},
         subgraph::SubgraphClient,
     },
     pools::{
@@ -48,7 +48,7 @@ pub struct FindProxyPoolRequest {
 #[derive(Serialize, Deserialize)]
 pub struct FoundProxyPool {
     pub pool: ProxyPool,
-    pub state: PoolState,
+    pub state: PoolLiquidity,
     pub discovered_count: usize,
     pub volume_usd: String,
     #[serde(skip)]
@@ -119,8 +119,8 @@ async fn find_proxy_pool_uncached(
             bail!("subgraph PoolId does not match computed PoolKey hash");
         }
 
-        // загружаем стейт пула: его текущую цену, тик и активную ликвидность 
-        let state = load_pool_state(
+        // Загружаем активную ликвидность пула на analysis_block.
+        let state = load_pool_liquidity(
             &request.rpc_url,
             request.state_view,
             candidate.pool_id,

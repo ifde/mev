@@ -4,12 +4,12 @@
 // Для каждой транзакци под капотом вызывается execute_transaction.rs 
 // ==============================
 
-use std::{fs, path::PathBuf};
+use std::{collections::BTreeMap, fs, path::PathBuf, time::Instant};
 
-use alloy::primitives::{Address, B256, keccak256};
+use alloy::primitives::{Address, B256, I256, keccak256};
 use anyhow::{Context, Result, ensure};
 use serde::Serialize;
-use serde_json::Value;
+use serde_json::{Value, json};
 
 use crate::{build_plan::EvaluationPlan, cache, constants::ROUTE_GRID_PPM};
 
@@ -37,6 +37,7 @@ struct EvaluationPlanRunConfig {
 }
 
 pub async fn execute_plan(args: ExecutePlanRequest) -> Result<()> {
+    let started = Instant::now();
     let plan_bytes = fs::read(&args.plan) // имеет тип Vec<u8> (то есть, массив байтов) 
         .with_context(|| format!("failed to read plan {}", args.plan.display()))?;
     let plan: EvaluationPlan = // прочитать JSON из ссылки на непрерывный участок байтов 
@@ -70,6 +71,13 @@ pub async fn execute_plan(args: ExecutePlanRequest) -> Result<()> {
         cache::write_json(&config_path, &config)?; // записываем config.json 
     }
 
+    let mut cache_hits = 0;
+    let mut total_transaction_elapsed_ms = 0;
+    let mut transaction_status_counts = BTreeMap::<String, usize>::new();
+    let mut quote_status_counts = BTreeMap::<String, usize>::new();
+    let mut positive_quote_count = 0;
+    let mut profitable_transaction_count = 0;
+
     // перебираем все транзакции из плана 
     for (transaction_plan_index, transaction_plan) in plan.transaction_plans.iter().enumerate() {
         let transaction_hash = transaction_plan.proxy_transaction.transaction_hash;
@@ -82,7 +90,7 @@ pub async fn execute_plan(args: ExecutePlanRequest) -> Result<()> {
             "evaluating transaction_plan_index={transaction_plan_index} tx={transaction_hash}"
         ); 
         // исполняем транзакцию 
-        execute_transaction(ExecuteTransactionRequest {
+        let executed = execute_transaction(ExecuteTransactionRequest {
             plan: args.plan.clone(),
             transaction_plan_index,
             rpc_url: args.rpc_url.clone(),
@@ -93,8 +101,50 @@ pub async fn execute_plan(args: ExecutePlanRequest) -> Result<()> {
             output,
         })
         .await?;
+
+        cache_hits += usize::from(executed.cache_hit);
+        let result = executed.value;
+        total_transaction_elapsed_ms += result["elapsed_ms"].as_u64()
+            .context("transaction result has no elapsed_ms")?;
+        let status = result["status"].as_str().unwrap_or("ok");
+        *transaction_status_counts.entry(status.to_owned()).or_default() += 1;
+
+        let mut profitable = false;
+        if let Some(evaluations) = result["evaluations"].as_array() {
+            for evaluation in evaluations {
+                let status = evaluation["status"].as_str().context("quote has no status")?;
+                *quote_status_counts.entry(status.to_owned()).or_default() += 1;
+                if status == "ok" {
+                    let profit = evaluation["gross_profit"].as_str()
+                        .context("successful quote has no gross_profit")?.parse::<I256>()?;
+                    if profit > I256::ZERO {
+                        positive_quote_count += 1;
+                        profitable = true;
+                    }
+                }
+            }
+        }
+        profitable_transaction_count += usize::from(profitable);
     }
 
+    let elapsed_ms = started.elapsed().as_millis();
+    let summary = json!({
+        "plan_hash": config.plan_hash,
+        "elapsed_ms": elapsed_ms,
+        "total_transaction_elapsed_ms": total_transaction_elapsed_ms,
+        "transaction_count": plan.transaction_plans.len(),
+        "cached_transaction_count": cache_hits,
+        "executed_transaction_count": plan.transaction_plans.len() - cache_hits,
+        "transaction_status_counts": transaction_status_counts,
+        "route_count": plan.routes.len(),
+        "quote_status_counts": quote_status_counts,
+        "positive_quote_count": positive_quote_count,
+        "profitable_transaction_count": profitable_transaction_count,
+    });
+    cache::write_json(&args.output_dir.join("results/_summary.json"), &summary)?;
+
+    println!("elapsed_ms={elapsed_ms}");
+    println!("elapsed_seconds={:.3}", elapsed_ms as f64 / 1000.0);
     println!("output_dir={}", args.output_dir.display());
     println!("transaction_plans={}", plan.transaction_plans.len());
     Ok(())

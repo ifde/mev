@@ -66,7 +66,7 @@ pub struct EvaluationPlan {
     pub request: Option<BuildPlanRequest>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub subgraph_id: Option<String>,
-    // результат работы оркестратора: прокси пул, референс пулы, маршруты, конкретные evaluations (единицы работы Foundry)
+    // результат работы build_plan: прокси пул, референс пулы, маршруты, конкретные evaluations (единицы работы Foundry)
     pub schema_version: u32, // версия формата вот этой структуры EvaluationPlan
     pub chain_id: u64,
     pub analysis_block: u64,

@@ -83,6 +83,153 @@ Command::CheckRpc(args) => commands::check_rpc::run(args).await, // await при
 
 Суть в том, что при использовании ссылок компилятор проверяет время жизни и правила заимствования. 
 
+#### Замыкания Fn, FnOnce, FnMute
+
+```rust  
+let s = String::from("hi");
+let f = || println!("{s}"); // Fn - только читает захваченное окружение 
+
+let mut count = 0;
+let mut g = || count += 1; // FnMut - может его менять
+g();
+
+let s = String::from("hi");
+let h = move || drop(s); // FnOnce - забирает захваченное значение и может быть вызван только один раз 
+h();
+``` 
+
+Круги эйлера: `FnOnce` > `FnMut` > `Fn`. 
+
+Например, если наша фукция принимает `FnOnce`, то ее можно вызвать и с `FnMut`. Потому что `FnMut` это частный случай `FnOnce`. 
+
+#### Преобразования типов, разбор строк и извлечение значений. Parse, as_str, to_string
+
+1. Разбор строки. Это называется parse. Работает для типов, для которых определен трейт FromStr. 
+
+```rust 
+"123".parse::<u64>() 
+``` 
+
+2. Преобразования и другие трейты 
+
+Аналогично есть трейты From и Into - это преобразования одного типа в другой. 
+На практике мы всегда пишем только From. 
+Допустим, сделали кастомный тип Кошелек (Wallet). Хотим его получать из строки. 
+
+```rust  
+impl From<String> for Wallet { // пишем трейт From: из строки можно получить кошелек 
+      fn from(address: String) -> Self {
+          Self { address }
+      }
+  }
+``` 
+
+Использование: 
+```rust  
+// From - напрямую используем функцию from нашего трейта 
+let wallet = Wallet::from(String::from("0x123"));
+
+// Into - а вот тут мы используем функцию into() от типа String. 
+// откуда она там появилась? А Rust сделал ее автоматически
+let wallet: Wallet = String::from("0x123").into();
+``` 
+
+```rust  
+// вот так Rust автоматически создает into() 
+// T = String, U = Wallet 
+impl<T, U> Into<U> for T // 2. то String можно превратить в Wallet (это одно и то же)
+where
+    U: From<T>, // 1. если Wallet можно получить из String 
+{
+    fn into(self) -> U { // просто вызываем метод Wallet::from() 
+        U::from(self)
+    }
+}
+``` 
+
+А что если хотим кошелек уметь переводить обратно в строку ? 
+
+```rust  
+impl From<Wallet> for String { // теперь уже для типа String пишем, что его можно получить из Wallet. 
+      fn from(wallet: Wallet) -> Self {
+          wallet.address
+      }
+  } 
+// соответственно, что Wallet автоматически появится метод .into() 
+``` 
+
+Использование: 
+
+```rust 
+// напрямую  
+let address: String = wallet.into();
+```
+
+3. Еще другие трейты 
+
+Трейты TryFrom и TryInto - аналоги, которые возвращаются ошибку а не завершаются. 
+
+Трейт AsRef - получание ссылки 
+`value.as_ref()` 
+
+Трейт Display - текстовое представление 
+`format!("{}", value)` 
+
+Трейт ToString - создание строки String 
+`value.to_string()`  
+
+3. Встроенные методы библиотек 
+
+`as_f64()` - это метод для типа serde_json::Value. Возвращает `Option<f64>`.  
+`as_str()` - это метод для типа serde_json::Value. Возвращает `Option<&str>`.  
+`as_str()` - это метод для типа String. Возвращает `&str`.  
+
+#### Умные указатели 
+
+`let x = Box::new(42)` 
+
+Box хранит указатель на число, выделенное в куче, и отвечает за освобождение этой памяти.
+
+```rust 
+let x = Box::new(42); // владеет данными 
+let y = &*x; // обычная заимствованная ссылка, временно предоставляет доступ к данным
+```
+
+#### Wrap и Unwrap 
+
+```rust 
+// unwrap() извлекает значение из Option или Result 
+// Если внутри None или Err, произойдёт panic. 
+Some(42).unwrap() // 42
+Ok::<i32, &str>(42).unwrap() // 42
+``` 
+
+стандартного Wrap() в Rust нет.  
+
+На всякий случай, `let result = Ok::<i32, &str>(42)` эквивалентно `let result: Result<i32, &str> = Ok(42)`. Это называется режим turbofish. 
+
+#### Then и end_then 
+
+then() определен для булевых типов и вызывает функцию, если значение равно true. 
+
+and_then() определен для Option и Result вызывает замыкание, если значение равно Some() или Ok() соответственн. 
+
+#### В чем отличие context() от with_context() 
+
+Это функции из трейта Context: `use anyhow::{Context, Result}` 
+
+Они возвращают `anyhow::Result<T> = Result<T, anyhow::Error>`. Как раз в структуру `anyhow::Error` добавляется значение об ошибке. Его потом можно достать через `err.to_string()`. 
+
+```rust  
+// .context() — строка статическая, память не тратится
+let val = data.context("данные не найдены")?;
+
+// .with_context() — format! сработает ТОЛЬКО при ошибке
+let checked = val
+    .checked_mul(10)
+    .with_context(|| format!("переполнение для пользователя {user_id}"))?;
+```
+
 #### Какие библиотеки используем 
 
 **alloy**: Работает с Ethereum. Даёт типы адресов ихешей, кодирует данные по Solidity ABI и отправляет RPC-запросы.

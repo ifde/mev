@@ -3,10 +3,11 @@
 // fork Anvil, ReplaySwap, V4Quoter, кэш и JSON одной транзакции
 // ============================== 
 
-use std::{fs, path::PathBuf, time::Instant};
+use std::{fs, path::PathBuf, time::{Duration, Instant}};
 
 use alloy::{
     eips::BlockId,
+    node_bindings::NodeError,
     primitives::{
         Address, B256, Bytes, I256, U256,
         aliases::{I24, U24, U160},
@@ -24,8 +25,8 @@ use crate::{
     build_plan::EvaluationPlan,
     cache,
     chains::ethereum_mainnet::funding_holder_for_token,
-    constants::ROUTE_GRID_PPM,
-    gateways::{anvil::AnvilFork, erc20::ERC20, quoter::quote_exact_input},
+    constants::{ROUTE_GRID_PPM, RPC_RATE_LIMIT_RETRIES, RPC_RATE_LIMIT_RETRY_DELAY_SECS},
+    gateways::{anvil::AnvilFork, erc20::ERC20, is_rate_limited, quoter::quote_exact_input},
     route::quote_exact_params,
     v4::{IStateView, PoolKey, ReplaySwap, Swap, SwapParams, TestSettings},
 };
@@ -47,7 +48,6 @@ struct EvaluationCacheKey {
     plan_hash: B256,
     transaction_plan_index: usize,
     proxy_transaction_hash: B256,
-    swap_sender: Address,
     funding_holder: Option<Address>,
     pool_manager: Address,
     state_view: Address,
@@ -65,8 +65,37 @@ fork конца B − 1
 =>  локальный блок B
 =>  V4Quoter на state после этого swap
 */
-pub async fn execute_transaction(args: ExecuteTransactionRequest) -> Result<()> {
+pub async fn execute_transaction(args: ExecuteTransactionRequest) -> Result<cache::CacheResult<Value>> {
     let started = Instant::now();
+    // делаем 5 попыток исполнить маршрут. 
+    for retry in 1..=RPC_RATE_LIMIT_RETRIES {
+        match execute_transaction_once(&args, started).await {
+            Err(error) if should_retry(&error) => {
+                eprintln!(
+                    "Temporary RPC or Anvil startup failure at transaction_plan_index={}; retry {retry}/{RPC_RATE_LIMIT_RETRIES} in {RPC_RATE_LIMIT_RETRY_DELAY_SECS}s",
+                    args.transaction_plan_index
+                ); 
+                // ждем 30 секунд перед очередной попыткой 
+                tokio::time::sleep(Duration::from_secs(RPC_RATE_LIMIT_RETRY_DELAY_SECS)).await;
+            }
+            result => return result,
+        }
+    }
+    execute_transaction_once(&args, started).await
+}
+
+fn should_retry(error: &anyhow::Error) -> bool {
+    // Alloy может вернуть только Timeout, если Anvil завершился из-за HTTP 429 (Too Many Requests) 
+    is_rate_limited(&format!("{error:#}")) // # включает альтернативный формат вывода (alternate formatting) 
+                                           // println!("{error}") = RPC request failed 
+                                           // println!("{error:#}") = RPC request failed: HTTP 429 
+        || matches!(error.downcast_ref::<NodeError>(), Some(NodeError::Timeout))
+}
+
+async fn execute_transaction_once(
+    args: &ExecuteTransactionRequest,
+    started: Instant,
+) -> Result<cache::CacheResult<Value>> {
     let plan_bytes =
         fs::read(&args.plan) // читаем plan.json, который создает оркестратор
             .with_context(|| format!("failed to read plan {}", args.plan.display()))?;
@@ -110,18 +139,16 @@ pub async fn execute_transaction(args: ExecuteTransactionRequest) -> Result<()> 
         .checked_sub(1) // безопасное вычитание единицы
         .context("block must be positive")?;
 
-    // Эти значения были загружены вместе с ProxyTransaction при построении плана.
-    let swap_sender = tx.transaction_sender;
-    let funding_holder = funding_holder_for_token(input_token);
+    // Выбираем источник токенов для тестового аккаунта Anvil.
+    let funding_holder = funding_holder_for_token(input_token); 
 
     let artifact_bytes = fs::read(&args.swap_artifact) // читаем скомпилированный байткод UniswapV4-роутера  
         .context("build ReplaySwap first: cd mev-foundry && forge build")?;
     let cache_key = EvaluationCacheKey {
-        schema_version: 4,
+        schema_version: 5,
         plan_hash, // сам хеш плана 
         transaction_plan_index: args.transaction_plan_index, // индекс транзакции из плана 
         proxy_transaction_hash: tx.transaction_hash, // хеш транзакции 
-        swap_sender,
         funding_holder,
         pool_manager: args.pool_manager,
         state_view: args.state_view,
@@ -133,10 +160,17 @@ pub async fn execute_transaction(args: ExecuteTransactionRequest) -> Result<()> 
 
     // если этот транзакцию уже прогоняли, то заново не делаем : достаем из кеша 
     if let Some(cached_result) = cache::read_json::<Value>(&args.output)? {
-        if cached_result.get("cache_key") == Some(&cache_key_json) {
+        // Старые результаты могли содержать quote_error из-за RPC rate limit.
+        let has_rate_limited_quote = cached_result["evaluations"].as_array().is_some_and(|quotes| {
+            quotes.iter().any(|quote| {
+                quote["status"].as_str() == Some("quote_error")
+                    && quote["error"].as_str().is_some_and(is_rate_limited)
+            })
+        });
+        if cached_result.get("cache_key") == Some(&cache_key_json) && !has_rate_limited_quote {
             println!("cache_hit=true");
             println!("output={}", args.output.display());
-            return Ok(());
+            return Ok(cache::CacheResult { value: cached_result, cache_hit: true });
         }
     }
 
@@ -153,6 +187,9 @@ pub async fn execute_transaction(args: ExecuteTransactionRequest) -> Result<()> 
     eprintln!("starting fork at block {fork_block}"); // запускаем локальный Anvil и делаем своп 
     let fork = AnvilFork::start(&args.rpc_url, fork_block).await?;
     let provider = ProviderBuilder::new().connect_http(fork.rpc_url.parse()?); // локальный Anvil становится нашим провайдером 
+    let mut accounts = provider.get_accounts().await?.into_iter();
+    let deployer = accounts.next().context("no Anvil deployer account")?;
+    let swap_sender = accounts.next().context("no Anvil swap account")?;
     let view = IStateView::new(args.state_view, &provider);
     let before = view.getSlot0(pool.pool_id).call().await?;
     ensure!(
@@ -177,7 +214,7 @@ pub async fn execute_transaction(args: ExecuteTransactionRequest) -> Result<()> 
         cache::write_json(&args.output, &result)?;
         println!("status=skipped_unconfigured_funding_token");
         println!("output={}", args.output.display());
-        return Ok(());
+        return Ok(cache::CacheResult { value: result, cache_hit: false });
     };
     let funding_balance = token.balanceOf(funding_holder).call().await?;
     if funding_balance < U256::from(tx.amount_in) {
@@ -198,20 +235,11 @@ pub async fn execute_transaction(args: ExecuteTransactionRequest) -> Result<()> 
         cache::write_json(&args.output, &result)?;
         println!("status=skipped_insufficient_funding_balance");
         println!("output={}", args.output.display());
-        return Ok(());
+        return Ok(cache::CacheResult { value: result, cache_hit: false });
     }
 
     let _: Value = provider
-        .raw_request("anvil_impersonateAccount".into(), (swap_sender,))
-        .await?;
-    let _: Value = provider
         .raw_request("anvil_impersonateAccount".into(), (funding_holder,))
-        .await?;
-    let _: Value = provider
-        .raw_request(
-            "anvil_setBalance".into(),
-            (swap_sender, U256::from(10u64).pow(U256::from(20))),
-        )
         .await?;
     let _: Value = provider
         .raw_request(
@@ -219,16 +247,6 @@ pub async fn execute_transaction(args: ExecuteTransactionRequest) -> Result<()> 
             (funding_holder, U256::from(10u64).pow(U256::from(20))),
         )
         .await?;
-    let deployer = provider
-        .get_accounts()
-        .await?
-        .into_iter()
-        .next()
-        .context("no Anvil account")?;
-    ensure!(
-        deployer != swap_sender,
-        "swap_sender must differ from Anvil deployer"
-    );
     let deploy_nonce = provider.get_transaction_count(deployer).await?;
     let funding_nonce = provider.get_transaction_count(funding_holder).await?;
     let swap_nonce = provider.get_transaction_count(swap_sender).await?;
@@ -243,7 +261,7 @@ pub async fn execute_transaction(args: ExecuteTransactionRequest) -> Result<()> 
             .input(data)
     };
 
-    // Все три транзакции попадут в один локальный блок B в порядке отправки.
+    // Все четыре транзакции попадут в один локальный блок B в порядке отправки.
     // Подготовка не сдвигает номер блока перед пользовательским swap.
     let deploy = provider // деплоим ReplaySwap.sol 
         .send_transaction(make_tx(
@@ -419,6 +437,8 @@ pub async fn execute_transaction(args: ExecuteTransactionRequest) -> Result<()> 
                         "status": "ok"
                     }));
                 }
+                // При rate limit повторяем всю транзакцию с нового fork.
+                Err(error) if is_rate_limited(&format!("{error:#}")) => return Err(error),
                 Err(error) => evaluations.push(json!({
                     "route_id": route.route_id,
                     "route": route.route,
@@ -455,5 +475,5 @@ pub async fn execute_transaction(args: ExecuteTransactionRequest) -> Result<()> 
         result["evaluations"].as_array().map_or(0, Vec::len)
     );
     println!("output={}", args.output.display());
-    Ok(())
+    Ok(cache::CacheResult { value: result, cache_hit: false })
 }

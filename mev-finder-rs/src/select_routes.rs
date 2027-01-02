@@ -1,18 +1,19 @@
 // ==============================
 // Отбирает top-5 прибыльных маршрутов из результатов одного запуска.
-// Ничего не запрашивает у RPC и не запускает Anvil.
+// Оценивает прибыль через исторические цены Chainlink. Anvil не запускается.
 // ==============================
 
 use std::{collections::HashMap, fs, path::Path};
 
-use alloy::primitives::{B256, I256, keccak256};
+use alloy::primitives::{B256, I256, U256, keccak256, utils::format_units};
 use anyhow::{Context, Result, ensure};
 use serde::{Deserialize, Serialize};
 
 use crate::{
     cache,
-    constants::SELECTED_ROUTE_LIMIT,
+    constants::{SELECTED_ROUTE_LIMIT, USD_VOLUME_DECIMALS},
     find_proxy_transactions::ProxyTransaction,
+    gateways::chainlink::{get_price_usd, value_usd_raw},
     route::Route,
 };
 
@@ -57,23 +58,26 @@ pub struct SelectedRoute {
     pub amount_in: String,
     pub amount_out: String,
     pub gross_profit: String, // это строковое значение! не числовое 
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub gross_profit_usd: Option<String>,
     pub quoter_gas_estimate: u64,
 }
 
-// структура кандидата нам нужна, чтобы иметь gross_profit как числовое значение 
+// структура кандидата хранит прибыль в единой валюте для сравнения маршрутов.
 struct Candidate {
     selected: SelectedRoute,
-    gross_profit: I256,
+    gross_profit_usd_raw: U256,
 }
 
 // run_dir - это основая папка проверка конкретного пула на промежутке блоков 
 // она создается еще в самом начале оркестратором 
 // условно называется usdc-weth-{block_from}-{block_to} 
-pub fn select_routes(run_dir: &Path) -> Result<SelectedRoutes> {
+pub async fn select_routes(run_dir: &Path, rpc_url: Option<&str>) -> Result<SelectedRoutes> {
     let results_dir = run_dir.join("results");
     let plan_bytes = fs::read(run_dir.join("plan.json"))
         .with_context(|| format!("failed to read plan in {}", run_dir.display()))?;
     let mut best_by_route = HashMap::<usize, Candidate>::new(); // пары (id маршрута, кадидат - тот же маршрут с его текущим найденным gross_profit) 
+    let mut prices = HashMap::new();
 
     // читаем все транзакции 
     for entry in fs::read_dir(&results_dir)
@@ -121,8 +125,17 @@ pub fn select_routes(run_dir: &Path) -> Result<SelectedRoutes> {
                 continue;
             }
 
+            let token = evaluation.route.start_currency;
+            let block = transaction_result.proxy_transaction.block_number;
+            let price = match prices.entry((token, block)) {
+                std::collections::hash_map::Entry::Occupied(entry) => entry.into_mut(),
+                std::collections::hash_map::Entry::Vacant(entry) =>
+                    entry.insert(get_price_usd(rpc_url, token, block).await?),
+            };
+            let gross_profit_usd_raw = value_usd_raw(gross_profit_value.unsigned_abs(), token, price)?;
+
             let candidate = Candidate {
-                gross_profit: gross_profit_value, // тут важно, что мы это храним в int, чтобы сравнивать числа 
+                gross_profit_usd_raw,
                 selected: SelectedRoute {
                     route_id: evaluation.route_id,
                     route: evaluation.route,
@@ -131,13 +144,14 @@ pub fn select_routes(run_dir: &Path) -> Result<SelectedRoutes> {
                     amount_in,
                     amount_out,
                     gross_profit,
+                    gross_profit_usd: Some(format_units(gross_profit_usd_raw, USD_VOLUME_DECIMALS)?),
                     quoter_gas_estimate,
                 },
             };
 
             let should_replace = best_by_route
                 .get(&candidate.selected.route_id) // находим текущий максимальный profit для текущего маршрута 
-                .is_none_or(|best| candidate.gross_profit > best.gross_profit); // Метод для Option<T>. Возвращает true, если значение равно None или значение равно Some(x) и замыкание(x) == true 
+                .is_none_or(|best| candidate.gross_profit_usd_raw > best.gross_profit_usd_raw); // Метод для Option<T>. Возвращает true, если значение равно None или значение равно Some(x) и замыкание(x) == true 
             if should_replace {
                 best_by_route.insert(candidate.selected.route_id, candidate);
             }
@@ -146,7 +160,7 @@ pub fn select_routes(run_dir: &Path) -> Result<SelectedRoutes> {
 
     // Отбираем топ самых прибыльных маршрутов 
     let mut candidates = best_by_route.into_values().collect::<Vec<_>>();
-    candidates.sort_by_key(|candidate| (std::cmp::Reverse(candidate.gross_profit), candidate.selected.route_id));
+    candidates.sort_by_key(|candidate| (std::cmp::Reverse(candidate.gross_profit_usd_raw), candidate.selected.route_id));
     let selected_routes = candidates
         .into_iter()
         .take(SELECTED_ROUTE_LIMIT)

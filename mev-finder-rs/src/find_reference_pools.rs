@@ -14,8 +14,6 @@
     "tx_count": 441125
     },
     "state": {
-    "sqrt_price_x96": "1663201486119228121127357328770254",
-    "tick": 199048,
     "active_liquidity": 5006708802601625
     }
 */
@@ -29,7 +27,7 @@ use crate::{
     cache,
     constants::USD_VOLUME_DECIMALS,
     gateways::{
-        state_view::{PoolState, load_pool_state},
+        state_view::{PoolLiquidity, load_pool_liquidity},
         subgraph::SubgraphClient,
     },
     pools::{
@@ -40,7 +38,7 @@ use crate::{
     find_proxy_pool::ProxyPool,
 };
 
-// Данные reference-пула из Subgraph. Историческое состояние хранится отдельно
+// Данные reference-пула из Subgraph. Историческая ликвидность хранится отдельно
 // в ValidatedReferencePool.state.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct ReferencePool {
@@ -73,7 +71,7 @@ pub struct ReferenceSearchRequest {
 #[derive(Serialize, Deserialize)]
 pub struct ValidatedReferencePool {
     pub pool: ReferencePool,
-    pub state: PoolState,
+    pub state: PoolLiquidity,
 }
 
 #[derive(Serialize, Deserialize)]
@@ -212,9 +210,9 @@ async fn find_validated_reference_pools_uncached(
 
     let mut ranked_pools = Vec::new();
 
-    // Запрашиваем последовательно активный стейт пулов 
+    // Запрашиваем последовательно активную ликвидность пулов.
     for (rank, pool) in reference_pools.into_iter().enumerate() {
-        let state = load_pool_state(&rpc_url, state_view, pool.pool_id, analysis_block).await?;
+        let state = load_pool_liquidity(&rpc_url, state_view, pool.pool_id, analysis_block).await?;
 
         if state.active_liquidity != 0 {
             ranked_pools.push((rank, ValidatedReferencePool { pool, state }));

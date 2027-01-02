@@ -49,14 +49,12 @@ pub async fn run(args: FindReferencePoolsArgs) -> Result<()> {
         let state = &candidate.state;
 
         println!(
-            "rank={} pool_id={} fee={} tick_spacing={} sqrt_price_x96={} tick={} active_liquidity={}
+            "rank={} pool_id={} fee={} tick_spacing={} active_liquidity={}
             tvl_usd={} tx_count={} volume_usd={}",
             rank + 1,
             pool.pool_id,
             pool.fee,
             pool.tick_spacing,
-            state.sqrt_price_x96,
-            state.tick,
             state.active_liquidity,
             pool.total_value_locked_usd,
             pool.tx_count,

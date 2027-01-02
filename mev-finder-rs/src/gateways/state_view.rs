@@ -1,8 +1,8 @@
 // ==============================
-// Получить StateView пула на analysis_block. А именно, цену, тик и активную ликвидность
+// Чтение активной ликвидности и цены пула на заданном блоке через StateView.
 // ==============================
 
-use std::time::Duration;
+use std::{future::Future, time::Duration};
 
 use alloy::{
     eips::BlockId,
@@ -15,18 +15,66 @@ use serde::{Deserialize, Serialize};
 use crate::v4::IStateView;
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
-pub struct PoolState {
-    pub sqrt_price_x96: String,
-    pub tick: i32,
+pub struct PoolLiquidity {
     pub active_liquidity: u128,
 }
 
-pub async fn load_pool_state(
+#[derive(Serialize, Deserialize)]
+pub struct PoolPrice {
+    pub sqrt_price_x96: String,
+}
+
+pub async fn load_pool_liquidity(
     rpc_url: &str,
     state_view_address: Address,
     pool_id: B256,
     analysis_block: u64,
-) -> Result<PoolState> {
+) -> Result<PoolLiquidity> {
+    retry_state_view(pool_id, || async {
+        let provider = state_view_provider(rpc_url).await?;
+        let state_view = IStateView::new(state_view_address, provider);
+
+        // Активная ликвидность L = (насколько "много" токенов лежит внутри пула) 
+        // Чем больше L, тем меньше один своп сдвигает цену. 
+        // x * y = L^2 = K.
+        // whitepaper: https://app.uniswap.org/whitepaper-v3.pdf#page=2 
+        // // и ликвидность (насколько "много" токенов лежит внутри пула). 
+        let active_liquidity = state_view
+            .getLiquidity(pool_id)
+            .block(BlockId::number(analysis_block))
+            .call()
+            .await
+            .context("StateView.getLiquidity failed")?;
+
+        Ok(PoolLiquidity { active_liquidity })
+    }).await
+}
+
+pub async fn load_pool_price(
+    rpc_url: &str,
+    state_view_address: Address,
+    pool_id: B256,
+    block: u64,
+) -> Result<PoolPrice> {
+    retry_state_view(pool_id, || async {
+        let provider = state_view_provider(rpc_url).await?;
+        let state_view = IStateView::new(state_view_address, provider);
+        // Через getSlot0 получаем цену для итоговой оценки LP-позиции.
+        let slot0 = state_view
+            .getSlot0(pool_id)
+            .block(BlockId::number(block))
+            .call()
+            .await
+            .context("StateView.getSlot0 failed")?;
+
+        Ok(PoolPrice { sqrt_price_x96: slot0.sqrtPriceX96.to_string() })
+    }).await
+}
+
+async fn retry_state_view<T, F>(pool_id: B256, mut call: impl FnMut() -> F) -> Result<T>
+where
+    F: Future<Output = Result<T>>,
+{
     const RETRY_DELAYS: [Duration; 3] = [
         Duration::from_secs(1),
         Duration::from_secs(2),
@@ -34,9 +82,9 @@ pub async fn load_pool_state(
     ];
 
     for delay in RETRY_DELAYS {
-        match load_pool_state_once(rpc_url, state_view_address, pool_id, analysis_block).await {
+        match call().await {
             Ok(state) => return Ok(state),
-            Err(error) if is_rate_limited(&error) => {
+            Err(error) if super::is_rate_limited(&format!("{error:#}")) => {
                 eprintln!(
                     "StateView rate limited for {pool_id}; retrying in {}s",
                     delay.as_secs()
@@ -47,15 +95,10 @@ pub async fn load_pool_state(
         }
     }
 
-    load_pool_state_once(rpc_url, state_view_address, pool_id, analysis_block).await
+    call().await
 }
 
-async fn load_pool_state_once(
-    rpc_url: &str,
-    state_view_address: Address,
-    pool_id: B256,
-    analysis_block: u64,
-) -> Result<PoolState> {
+async fn state_view_provider(rpc_url: &str) -> Result<impl Provider> {
     let rpc_url = rpc_url
         .parse()
         .context("rpc_url must be a valid HTTP URL")?;
@@ -71,30 +114,6 @@ async fn load_pool_state_once(
         bail!("expected Ethereum Mainnet chain_id=1, got {chain_id}");
     }
 
-    let state_view = IStateView::new(state_view_address, provider);
-
-    let slot0 = state_view
-        .getSlot0(pool_id)
-        .block(BlockId::number(analysis_block))
-        .call()
-        .await
-        .context("StateView.getSlot0 failed")?;
-
-    let active_liquidity = state_view
-        .getLiquidity(pool_id)
-        .block(BlockId::number(analysis_block))
-        .call()
-        .await
-        .context("StateView.getLiquidity failed")?;
-
-    Ok(PoolState {
-        sqrt_price_x96: slot0.sqrtPriceX96.to_string(),
-        tick: i32::try_from(slot0.tick).context("StateView tick does not fit i32")?,
-        active_liquidity,
-    })
+    Ok(provider)
 }
 
-fn is_rate_limited(error: &anyhow::Error) -> bool {
-    let message = format!("{error:#}");
-    message.contains("HTTP 429") || message.contains("Too Many Requests")
-}

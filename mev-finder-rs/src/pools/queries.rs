@@ -3,19 +3,22 @@
 // Вызывающий модуль выбирает, какой запрос передать discovery.
 // ==============================
 
-// Для proxy-пулов ищем от большей ликвидности к меньшей.
-pub const FIND_POOLS_FOR_TOKENS_BY_LIQUIDITY_DESC: &str = r#"
-query FindPoolsForTokens($token0: String!, $token1: String!, $hooks: String!, $limit: Int!) {
+// Для proxy-пулов ищем только пулы без hook. limit = 1000 пулов 
+// Сортируем по id, чтобы не повторять запросы к уже найденным пулам 
+pub const FIND_PROXY_POOL_CANDIDATES: &str = r#"
+query FindPoolsForTokens($token0: String!, $token1: String!, $hooks: String!, $limit: Int!, $block: Int!, $cursor: ID!) {
 pools(
     first: $limit
+    block: { number: $block }
     where: {
     token0: $token0
     token1: $token1
     hooks: $hooks
-    liquidity_gt: "0"
+    id_gt: $cursor
+    volumeUSD_gt: "0"
     }
-    orderBy: liquidity
-    orderDirection: desc
+    orderBy: id
+    orderDirection: asc
 ) {
     id
     token0 { id }
@@ -26,24 +29,26 @@ pools(
     liquidity
     totalValueLockedUSD
     txCount
+    volumeUSD
 }
 }
 "#;
 
 // Для reference-пулов не ограничиваем адрес hook.
-// liquidity_gt — быстрый фильтр по текущему состоянию индексатора.
-// StateView ниже всё равно проверяет ликвидность на analysis_block.
-pub const FIND_ACTIVE_POOLS_FOR_TOKENS: &str = r#"
-query FindPoolsForTokens($token0: String!, $token1: String!, $limit: Int!) {
+// StateView проверяет ликвидность на analysis_block.
+pub const FIND_REFERENCE_POOL_CANDIDATES: &str = r#"
+query FindPoolsForTokens($token0: String!, $token1: String!, $limit: Int!, $block: Int!, $cursor: ID!) {
 pools(
     first: $limit
+    block: { number: $block }
     where: {
     token0: $token0
     token1: $token1
-    liquidity_gt: "0"
+    id_gt: $cursor
+    volumeUSD_gt: "0"
     }
-    orderBy: liquidity
-    orderDirection: desc
+    orderBy: id
+    orderDirection: asc
 ) {
     id
     token0 { id }
@@ -54,6 +59,7 @@ pools(
     liquidity
     totalValueLockedUSD
     txCount
+    volumeUSD
 }
 }
 "#;
