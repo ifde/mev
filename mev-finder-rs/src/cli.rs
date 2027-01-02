@@ -150,6 +150,8 @@ pub struct SelectRoutesArgs {
     /// Каталог одного запуска: содержит results/ и получит selected-routes.json.
     #[arg(long)]
     pub run_dir: std::path::PathBuf,
+    #[arg(long, env = "MAINNET_RPC_URL", hide_env_values = true)]
+    pub rpc_url: Option<String>,
 }
 
 #[derive(Args)]

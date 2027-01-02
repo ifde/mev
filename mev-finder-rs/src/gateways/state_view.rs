@@ -39,7 +39,6 @@ pub async fn load_pool_liquidity(
         // x * y = L^2 = K.
         // whitepaper: https://app.uniswap.org/whitepaper-v3.pdf#page=2 
         // // и ликвидность (насколько "много" токенов лежит внутри пула). 
-         оп сдвигает цену.
         let active_liquidity = state_view
             .getLiquidity(pool_id)
             .block(BlockId::number(analysis_block))

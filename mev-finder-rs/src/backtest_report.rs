@@ -1,12 +1,12 @@
 use std::{fs, path::{Path, PathBuf}};
 
-use alloy::{eips::BlockNumberOrTag, primitives::{Address, B256, keccak256}, providers::{Provider, ProviderBuilder}};
+use alloy::{eips::BlockNumberOrTag, primitives::{Address, B256, I256, U256, keccak256, utils::format_units}, providers::{Provider, ProviderBuilder}};
 use anyhow::{Context, Result, ensure};
 use chrono::{DateTime, Utc};
 use serde::Serialize;
-use serde_json::Value; // произвольное json значение 
+use serde_json::{Value, json}; // произвольное json значение
 
-use crate::{build_plan::EvaluationPlan, cache, chains::ethereum_mainnet::token_symbol, constants::SELECTED_ROUTE_LIMIT, select_routes::SelectedRoutes};
+use crate::{build_plan::EvaluationPlan, cache, chains::ethereum_mainnet::{USDC, WETH, token_symbol}, constants::{SELECTED_ROUTE_LIMIT, USD_VOLUME_DECIMALS}, gateways::chainlink::{get_price_usd, price_per_raw_unit, value_usd_raw}, select_routes::SelectedRoutes};
 
 #[derive(Serialize)]
 struct BlockWindow {
@@ -29,6 +29,7 @@ struct BacktestReport {
     intermediate_tokens: Option<Vec<String>>,
     selected_route_limit: u64,
     selected_route_count: Option<u64>,
+    route_selection: Option<String>,
     backtest_window: BlockWindow,
     max_backtest_transactions: u64,
     backtest_transactions: u64,
@@ -38,6 +39,8 @@ struct BacktestReport {
     baseline_fee_ppm: u64,
     target_fee_ppm: u64,
     zero_internalization_fee: bool,
+    valuation_source: &'static str,
+    closing_prices_usd: Option<Value>,
     #[serde(rename = "Арбитражей")]
     arbitrages: String,
     #[serde(rename = "MEV начислено LP")]
@@ -117,9 +120,48 @@ pub async fn show_backtest(dir: &Path, rpc_url: Option<&str>) -> Result<()> {
         "incomplete backtest results"
     );
 
+    let target_value = &valuation["protected"];
+    let base_value = &valuation["baseline"];
+    let currency0 = plan.proxy_pool.currency0;
+    let currency1 = plan.proxy_pool.currency1;
+    let has_raw_assets = target_value.get("principal0").is_some();
+    let mut closing_prices_usd = None;
+    let (hold, principal, lp_value, baseline_lp_value, mut fees, mut mev, scale, unit, valuation_source) = if has_raw_assets {
+        let end_block = backtest_window.to_block;
+        let price0 = get_price_usd(rpc_url, currency0, end_block).await?;
+        let price1 = get_price_usd(rpc_url, currency1, end_block).await?;
+        closing_prices_usd = Some(json!({
+            "token0": {"token": token_label(currency0), "usd": format_units(price0.answer, price0.decimals)?, "updated_at": price0.updated_at},
+            "token1": {"token": token_label(currency1), "usd": format_units(price1.answer, price1.decimals)?, "updated_at": price1.updated_at}
+        }));
+        let value = |row: &Value, field0: &str, field1: &str| -> Result<I256> {
+            let value0 = value_usd_raw(raw_amount(row, field0)?, currency0, &price0)?;
+            let value1 = value_usd_raw(raw_amount(row, field1)?, currency1, &price1)?;
+            Ok(I256::try_from(value0.checked_add(value1).context("USD valuation overflow")?)?)
+        };
+        let hold = value(target_value, "deposit0", "deposit1")?;
+        ensure!(hold == value(base_value, "deposit0", "deposit1")?, "baseline and protected deposits differ");
+        let principal = value(target_value, "principal0", "principal1")?;
+        let lp_value = principal + value(target_value, "income0", "income1")?;
+        let baseline_lp_value = value(base_value, "principal0", "principal1")? + value(base_value, "income0", "income1")?;
+        let fees = amount_as_f64(value(target_value, "swap_fees0", "swap_fees1")?, USD_VOLUME_DECIMALS)?;
+        let mev = amount_as_f64(value(target_value, "arb_donated0", "arb_donated1")?, USD_VOLUME_DECIMALS)?;
+        (hold, principal, lp_value, baseline_lp_value, fees, mev, 1.0, "USD", "chainlink")
+    } else {
+        // Старые файлы содержат только готовую USDC-оценку по цене proxy.
+        ensure!(currency0 == USDC && currency1 == WETH, "legacy valuation only supports USDC/WETH");
+        let hold = I256::try_from(raw_amount(target_value, "hold_usdc_raw")?)?;
+        ensure!(hold == I256::try_from(raw_amount(base_value, "hold_usdc_raw")?)?, "baseline and protected hold values differ");
+        (hold, I256::try_from(raw_amount(target_value, "principal_usdc_raw")?)?, I256::try_from(raw_amount(target_value, "lp_value_usdc_raw")?)?,
+            I256::try_from(raw_amount(base_value, "lp_value_usdc_raw")?)?, 0.0, 0.0, 1_000_000.0, "USDC", "proxy_legacy")
+    };
+    let money = |value: f64| format!("{:.6} {unit}", value / scale);
+    let decimals = if has_raw_assets { USD_VOLUME_DECIMALS } else { 6 };
+    let value_money = |value: I256| -> Result<String> {
+        Ok(format!("{:.6} {unit}", amount_as_f64(value, decimals)?))
+    };
+
     let mut arbitrages = 0;
-    let mut mev = 0.0;
-    let mut fees = 0.0;
     let mut extra_gas = 0.0;
     for (base, target) in baseline.iter().zip(&protected) {
         ensure!(
@@ -129,6 +171,18 @@ pub async fn show_backtest(dir: &Path, rpc_url: Option<&str>) -> Result<()> {
                 && target["swap_ok"].as_bool() == Some(true),
             "baseline and protected observations do not match"
         );
+        let executed = !target["executed_route_id"].is_null();
+        arbitrages += usize::from(executed);
+        let gas_difference = number(target, "gas_cost_wei_at_base_fee")?
+            - number(base, "gas_cost_wei_at_base_fee")?;
+        if has_raw_assets {
+            if gas_difference != 0.0 {
+                let block = target["block"].as_u64().context("missing observation block")?;
+                let eth_price = get_price_usd(rpc_url, WETH, block).await?;
+                extra_gas += gas_difference * price_per_raw_unit(WETH, &eth_price)?;
+            }
+            continue;
+        }
         // sqrtPriceX96 = sqrt(raw WETH / raw USDC) * 2^96.
         // Обратная цена переводит wei WETH в минимальные единицы USDC.
         let sqrt_price = number(target, "mark_sqrt_price_x96")?;
@@ -136,8 +190,7 @@ pub async fn show_backtest(dir: &Path, rpc_url: Option<&str>) -> Result<()> {
         ensure!(sqrt_price == number(base, "mark_sqrt_price_x96")?, "historical prices differ");
         let usdc_raw_per_wei = (2_f64.powi(96) / sqrt_price).powi(2);
 
-        if !target["executed_route_id"].is_null() {
-            arbitrages += 1;
+        if executed {
             let donation = number(target, "arb_profit_donated")?;
             let token = target["arb_token"].as_str().context("missing arbitrage token")?;
             if token.eq_ignore_ascii_case("0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48") {
@@ -149,21 +202,14 @@ pub async fn show_backtest(dir: &Path, rpc_url: Option<&str>) -> Result<()> {
             }
         }
         fees += number(target, "swap_fees0")? + number(target, "swap_fees1")? * usdc_raw_per_wei;
-        extra_gas += (number(target, "gas_cost_wei_at_base_fee")?
-            - number(base, "gas_cost_wei_at_base_fee")?) * usdc_raw_per_wei;
+        extra_gas += gas_difference * usdc_raw_per_wei;
     }
 
     // IL и стоимость LP оцениваются по единой цене на конец бэктеста.
-    let target = &valuation["protected"];
-    let base = &valuation["baseline"];
-    let lp_value = number(target, "lp_value_usdc_raw")?;
-    let principal = number(target, "principal_usdc_raw")?;
-    let hold = number(target, "hold_usdc_raw")?;
-    ensure!(hold > 0.0, "hold value must be positive");
-    ensure!(hold == number(base, "hold_usdc_raw")?, "baseline and protected hold values differ");
+    ensure!(hold > I256::ZERO, "hold value must be positive");
+    // Сначала вычитаем целочисленные стоимости, чтобы не потерять небольшую прибыль на большой LP-позиции.
     let il = principal - hold;
     let il_reduction = lp_value - principal;
-    let baseline_lp_value = number(base, "lp_value_usdc_raw")?;
     let lp_value_gain = lp_value - baseline_lp_value;
     let baseline_final_il = baseline_lp_value - hold;
     let final_il = lp_value - hold;
@@ -179,6 +225,7 @@ pub async fn show_backtest(dir: &Path, rpc_url: Option<&str>) -> Result<()> {
         intermediate_tokens: request.map(|r| r.intermediate_tokens.iter().copied().map(token_label).collect()),
         selected_route_limit: config["selected_route_limit"].as_u64().unwrap_or(SELECTED_ROUTE_LIMIT as u64),
         selected_route_count,
+        route_selection: config["route_selection"].as_str().map(str::to_owned),
         backtest_window,
         max_backtest_transactions: parameters["max_transactions"].as_u64().context("missing max_transactions")?,
         backtest_transactions: expected,
@@ -187,25 +234,25 @@ pub async fn show_backtest(dir: &Path, rpc_url: Option<&str>) -> Result<()> {
         baseline_fee_ppm: parameters["baseline_fee"].as_u64().context("missing baseline_fee")?,
         target_fee_ppm: parameters["target_fee"].as_u64().context("missing target_fee")?,
         zero_internalization_fee: parameters["zero_internalization_fee"].as_bool().unwrap_or(false),
+        valuation_source,
+        closing_prices_usd,
         arbitrages: format!("{arbitrages} из {expected}"),
-        mev: usdc(mev),
-        fees: usdc(fees),
-        extra_gas: usdc(extra_gas),
-        mev_minus_gas: usdc(mev - extra_gas),
-        hold: usdc(hold),
-        principal: usdc(principal),
-        lp_value: usdc(lp_value),
-        il: usdc(il),
-        il_percent: format!("{:.8}%", il / hold * 100.0),
-        il_reduction: usdc(il_reduction),
-        il_reduction_percent: (il != 0.0)
-            .then(|| format!("{:.8}%", il_reduction / il.abs() * 100.0)),
-        final_il: usdc(final_il),
-        final_il_percent: format!("{:.8}%", final_il / hold * 100.0),
-        lp_value_gain: usdc(lp_value_gain),
+        mev: money(mev),
+        fees: money(fees),
+        extra_gas: money(extra_gas),
+        mev_minus_gas: money(mev - extra_gas),
+        hold: value_money(hold)?,
+        principal: value_money(principal)?,
+        lp_value: value_money(lp_value)?,
+        il: value_money(il)?,
+        il_percent: percent(il, hold)?.context("zero hold")?,
+        il_reduction: value_money(il_reduction)?,
+        il_reduction_percent: percent(il_reduction, il)?,
+        final_il: value_money(final_il)?,
+        final_il_percent: percent(final_il, hold)?.context("zero hold")?,
+        lp_value_gain: value_money(lp_value_gain)?,
         // Модуль результата baseline позволяет сравнивать как прибыль, так и потери.
-        lp_value_gain_percent: (baseline_final_il != 0.0)
-            .then(|| format!("{:.8}%", lp_value_gain / baseline_final_il.abs() * 100.0)),
+        lp_value_gain_percent: percent(lp_value_gain, baseline_final_il)?,
     };
     println!("{}", serde_json::to_string_pretty(&report)?);
     Ok(())
@@ -257,6 +304,27 @@ fn read_rows(path: &Path) -> Result<Vec<Value>> {
         .collect()
 }
 
+fn raw_amount(row: &Value, field: &str) -> Result<U256> {
+    let value = &row[field];
+    let text = value.as_str().map(str::to_owned)
+        .or_else(|| value.as_number().map(ToString::to_string))
+        .with_context(|| format!("missing or invalid {field}"))?;
+    text.parse().with_context(|| format!("invalid raw amount {field}"))
+}
+
+fn amount_as_f64(value: I256, decimals: u8) -> Result<f64> {
+    Ok(format_units(value, decimals)?.parse::<f64>()?)
+}
+
+fn percent(numerator: I256, denominator: I256) -> Result<Option<String>> {
+    if denominator.is_zero() {
+        return Ok(None);
+    }
+    let numerator = amount_as_f64(numerator, 0)?;
+    let denominator = amount_as_f64(denominator, 0)?.abs();
+    Ok(Some(format!("{:.8}%", numerator / denominator * 100.0)))
+}
+
 // Foundry записывает большие числа строками, остальные — JSON-числами.
 fn number(row: &Value, field: &str) -> Result<f64> {
     let value = &row[field]; 
@@ -274,6 +342,3 @@ fn number(row: &Value, field: &str) -> Result<f64> {
     Ok(number)
 }
 
-fn usdc(raw: f64) -> String {
-    format!("{:.6} USDC", raw / 1_000_000.0)
-}

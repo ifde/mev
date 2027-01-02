@@ -48,7 +48,7 @@ async fn main() -> Result<()> {
         Command::QuoteTwoPoolCycle(args) => commands::quote_two_pool_cycle::run(args).await,
         Command::ExecuteTransaction(args) => commands::execute_transaction::run(args).await,
         Command::ExecutePlan(args) => commands::execute_plan::run(args).await,
-        Command::SelectRoutes(args) => commands::select_routes::run(args),
+        Command::SelectRoutes(args) => commands::select_routes::run(args).await,
         Command::Backtest(args) => commands::backtest::run(args).await,
         Command::ShowBacktest(args) => commands::show_backtest::run(args).await,
     }

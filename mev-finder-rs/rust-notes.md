@@ -204,9 +204,31 @@ Some(42).unwrap() // 42
 Ok::<i32, &str>(42).unwrap() // 42
 ``` 
 
-стендартного Wrap() в Rust нет.  
+стандартного Wrap() в Rust нет.  
 
 На всякий случай, `let result = Ok::<i32, &str>(42)` эквивалентно `let result: Result<i32, &str> = Ok(42)`. Это называется режим turbofish. 
+
+#### Then и end_then 
+
+then() определен для булевых типов и вызывает функцию, если значение равно true. 
+
+and_then() определен для Option и Result вызывает замыкание, если значение равно Some() или Ok() соответственн. 
+
+#### В чем отличие context() от with_context() 
+
+Это функции из трейта Context: `use anyhow::{Context, Result}` 
+
+Они возвращают `anyhow::Result<T> = Result<T, anyhow::Error>`. Как раз в структуру `anyhow::Error` добавляется значение об ошибке. Его потом можно достать через `err.to_string()`. 
+
+```rust  
+// .context() — строка статическая, память не тратится
+let val = data.context("данные не найдены")?;
+
+// .with_context() — format! сработает ТОЛЬКО при ошибке
+let checked = val
+    .checked_mul(10)
+    .with_context(|| format!("переполнение для пользователя {user_id}"))?;
+```
 
 #### Какие библиотеки используем 
 

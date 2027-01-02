@@ -7,6 +7,7 @@ use std::{fs, path::PathBuf, time::{Duration, Instant}};
 
 use alloy::{
     eips::BlockId,
+    node_bindings::NodeError,
     primitives::{
         Address, B256, Bytes, I256, U256,
         aliases::{I24, U24, U160},
@@ -69,9 +70,9 @@ pub async fn execute_transaction(args: ExecuteTransactionRequest) -> Result<cach
     // делаем 5 попыток исполнить маршрут. 
     for retry in 1..=RPC_RATE_LIMIT_RETRIES {
         match execute_transaction_once(&args, started).await {
-            Err(error) if is_rate_limited(&format!("{error:#}")) => {
+            Err(error) if should_retry(&error) => {
                 eprintln!(
-                    "RPC rate limit at transaction_plan_index={}; retry {retry}/{RPC_RATE_LIMIT_RETRIES} in {RPC_RATE_LIMIT_RETRY_DELAY_SECS}s",
+                    "Temporary RPC or Anvil startup failure at transaction_plan_index={}; retry {retry}/{RPC_RATE_LIMIT_RETRIES} in {RPC_RATE_LIMIT_RETRY_DELAY_SECS}s",
                     args.transaction_plan_index
                 ); 
                 // ждем 30 секунд перед очередной попыткой 
@@ -81,6 +82,14 @@ pub async fn execute_transaction(args: ExecuteTransactionRequest) -> Result<cach
         }
     }
     execute_transaction_once(&args, started).await
+}
+
+fn should_retry(error: &anyhow::Error) -> bool {
+    // Alloy может вернуть только Timeout, если Anvil завершился из-за HTTP 429 (Too Many Requests) 
+    is_rate_limited(&format!("{error:#}")) // # включает альтернативный формат вывода (alternate formatting) 
+                                           // println!("{error}") = RPC request failed 
+                                           // println!("{error:#}") = RPC request failed: HTTP 429 
+        || matches!(error.downcast_ref::<NodeError>(), Some(NodeError::Timeout))
 }
 
 async fn execute_transaction_once(

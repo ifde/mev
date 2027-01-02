@@ -1,4 +1,5 @@
 pub mod anvil;
+pub mod chainlink;
 pub mod erc20;
 pub mod pool_manager;
 pub mod quoter;

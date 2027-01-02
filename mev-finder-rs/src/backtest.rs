@@ -19,6 +19,7 @@ use std::{
 use crate::{
     build_plan::EvaluationPlan,
     cache,
+    chains::ethereum_mainnet::token_config,
     cli::{AmountMode, BacktestArgs},
     constants::SELECTED_ROUTE_LIMIT,
     find_proxy_transactions::{LoadProxyTransactionsRequest, load_proxy_transactions},
@@ -56,11 +57,10 @@ pub async fn run(mut args: BacktestArgs) -> Result<()> {
     );
     let p = plan.proxy_pool;
     let manager: Address = "0x000000000004444c5dc75cB358380D2e3dE08A90".parse()?;
-    ensure!(
-        p.currency0 == "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48".parse::<Address>()?
-            && p.currency1 == "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2".parse::<Address>()?,
-        "this backtest values Ethereum USDC/WETH in USDC"
-    );
+    for token in [p.currency0, p.currency1] {
+        ensure!(token_config(token).and_then(|config| config.usd_feed).is_some(),
+            "no Chainlink USD feed configured for backtest token {token}");
+    }
     let spacing = p.tick_spacing;
     ensure!(spacing > 0, "invalid tick spacing");
     let lower = args.tick_lower.unwrap_or(-887272 / spacing * spacing);
@@ -165,6 +165,7 @@ pub async fn run(mut args: BacktestArgs) -> Result<()> {
         .abi_encode_params(); 
     // в файл config.json пишем аргументы нашего бектеста. 
     let config = json!({"parameters": &args, "analysis_block": plan.analysis_block, "initial_block": initial_block, "source_plan_hash": selected.source_plan_hash,
+        "route_selection": if selected.selected_routes.iter().all(|route| route.gross_profit_usd.is_some()) { "chainlink_usd" } else { "legacy_raw" },
         "selected_route_limit": SELECTED_ROUTE_LIMIT, "selected_route_count": selected.selected_routes.len(),
         "selected_routes": &selected.selected_routes[..args.route_limit], "observations": observations}); // observations это прокси транзакции 
     let source = args.run_dir.canonicalize()?;
